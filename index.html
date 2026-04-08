@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сандық Технологиялар — Дәрістер</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a25;
+    --border: rgba(255,255,255,0.08);
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --text: #f0f0f5;
+    --muted: #8888a0;
+    --font: 'Inter', sans-serif;
+    --serif: 'Playfair Display', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-pills {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    list-style: none;
+  }
+  .nav-pills li a {
+    display: block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all .2s;
+  }
+  .nav-pills li a:hover,
+  .nav-pills li a.active {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--card);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(108,99,255,.15) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 30% at 80% 80%, rgba(0,212,170,.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(108,99,255,.12);
+    border: 1px solid rgba(108,99,255,.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: #a099ff;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp .6s .2s ease forwards;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    opacity: 0; animation: fadeUp .7s .35s ease forwards;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    max-width: 540px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp .7s .5s ease forwards;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    max-width: 960px;
+    width: 100%;
+    opacity: 0; animation: fadeUp .7s .65s ease forwards;
+  }
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1rem;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform .25s, border-color .25s, background .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(108,99,255,.08), transparent);
+    opacity: 0; transition: opacity .25s;
+  }
+  .hero-card:hover { transform: translateY(-3px); border-color: rgba(108,99,255,.35); }
+  .hero-card:hover::after { opacity: 1; }
+  .hero-card-num {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: .08em;
+    margin-bottom: 6px;
+  }
+  .hero-card-title {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION ── */
+  .lecture-section {
+    min-height: 100vh;
+    padding: 7rem 2rem 5rem;
+    max-width: 860px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .lecture-section.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .section-header {
+    display: flex; align-items: flex-start; gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    flex-shrink: 0;
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), #8b7fff);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(108,99,255,.35);
+  }
+  .section-meta { flex: 1; }
+  .section-tag {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  /* plan */
+  .plan-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .plan-box h3 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .plan-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .plan-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .plan-list li::before {
+    content: counter(item);
+    counter-increment: item;
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: rgba(108,99,255,.15);
+    border: 1px solid rgba(108,99,255,.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 1px;
+  }
+  .plan-list { counter-reset: item; }
+
+  /* prose */
+  .prose { color: #c8c8dc; font-size: 0.97rem; }
+  .prose p { margin-bottom: 1.1rem; }
+  .prose strong { color: var(--text); font-weight: 600; }
+  .prose em { color: #a099ff; font-style: italic; }
+  .prose h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 2rem 0 .7rem;
+    padding-left: .9rem;
+    border-left: 3px solid var(--accent);
+  }
+  .prose h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.5rem 0 .5rem;
+  }
+  .prose ul, .prose ol {
+    padding-left: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .prose li { margin-bottom: 5px; }
+  .prose blockquote {
+    background: rgba(108,99,255,.07);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: .8rem 1rem;
+    margin: 1.2rem 0;
+    color: #b0b0cc;
+    font-size: .93rem;
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    font-size: 13px;
+  }
+  .prose table th {
+    background: rgba(108,99,255,.15);
+    color: var(--accent);
+    font-weight: 600;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(108,99,255,.2);
+  }
+  .prose table td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .prose table tr:hover td { background: rgba(255,255,255,.02); }
+
+  /* info card */
+  .info-card {
+    background: rgba(0,212,170,.06);
+    border: 1px solid rgba(0,212,170,.2);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    margin: 1.2rem 0;
+    font-size: .93rem;
+    color: #88eedc;
+  }
+  .info-card strong { color: #00d4aa; }
+
+  /* questions */
+  .questions {
+    margin-top: 3rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+  .questions h3 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .questions ol {
+    padding-left: 1.3rem;
+    color: #b0b0cc;
+    font-size: .93rem;
+  }
+  .questions li { margin-bottom: 6px; }
+
+  /* divider */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 auto;
+    max-width: 860px;
+  }
+
+  /* progress bar */
+  .progress-bar {
+    position: fixed;
+    top: 60px; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    z-index: 99;
+    transition: width .15s ease;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* scroll top */
+  .scroll-top {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 90;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 18px;
+    transition: all .2s;
+    opacity: 0; pointer-events: none;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: auto; }
+  .scroll-top:hover { color: var(--text); border-color: var(--accent); }
+
+  /* responsive */
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-pills { display: none; }
+    .hero h1 { font-size: 2rem; }
+    .hero-grid { grid-template-columns: repeat(2, 1fr); }
+    .section-header { flex-direction: column; gap: 1rem; }
+  }
+
+  /* ── NEW SECTIONS: ZERTH / PRAKT / TESTS ── */
+  .tabs-section {
+    min-height: 100vh;
+    padding: 7rem 2rem 5rem;
+    max-width: 1060px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .tabs-section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-big-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: .5rem;
+    background: linear-gradient(135deg, var(--text), var(--muted));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-big-subtitle {
+    color: var(--muted);
+    font-size: .95rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .work-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem 1.4rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .work-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0; transition: opacity .25s;
+  }
+  .work-card:hover { transform: translateY(-4px); border-color: rgba(108,99,255,.3); box-shadow: 0 8px 32px rgba(0,0,0,.3); }
+  .work-card:hover::before { opacity: 1; }
+
+  .work-card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(108,99,255,.12);
+    border: 1px solid rgba(108,99,255,.25);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #a099ff;
+    letter-spacing: .06em;
+    width: fit-content;
+  }
+  .work-card-badge.green {
+    background: rgba(0,212,170,.1);
+    border-color: rgba(0,212,170,.25);
+    color: var(--accent2);
+  }
+  .work-card-badge.orange {
+    background: rgba(255,165,0,.1);
+    border-color: rgba(255,165,0,.25);
+    color: #ffa500;
+  }
+
+  .work-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .work-card-desc {
+    font-size: .85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .work-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: .25rem;
+  }
+  .work-card-meta {
+    font-size: .78rem;
+    color: var(--muted);
+    opacity: .7;
+  }
+  .btn-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s, transform .2s;
+    text-decoration: none;
+  }
+  .btn-open:hover { opacity: .85; transform: scale(1.03); }
+  .btn-open.green-btn {
+    background: linear-gradient(135deg, #00b894, var(--accent2));
+  }
+  .btn-open.orange-btn {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,.75);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(20px) scale(.97);
+    transition: transform .3s;
+    box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  }
+  .modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.5rem 1.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .modal-title-group { flex: 1; }
+  .modal-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: .08em;
+    margin-bottom: 4px;
+  }
+  .modal-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .modal-close {
+    background: rgba(255,255,255,.07);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-left: 1rem;
+    transition: background .2s, color .2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,.12); color: var(--text); }
+
+  .modal-body {
+    overflow-y: auto;
+    padding: 1.5rem 1.75rem;
+    flex: 1;
+  }
+  .modal-body::-webkit-scrollbar { width: 6px; }
+  .modal-body::-webkit-scrollbar-track { background: transparent; }
+  .modal-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 3px; }
+
+  .modal-body h2 { font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 1.25rem 0 .5rem; }
+  .modal-body h3 { font-size: .95rem; font-weight: 600; color: var(--accent2); margin: 1rem 0 .4rem; }
+  .modal-body p { font-size: .9rem; color: var(--muted); margin-bottom: .75rem; line-height: 1.7; }
+  .modal-body ul, .modal-body ol { padding-left: 1.4rem; margin-bottom: .75rem; }
+  .modal-body li { font-size: .875rem; color: var(--muted); margin-bottom: .35rem; line-height: 1.6; }
+  .modal-body strong { color: var(--text); }
+  .modal-body .goal-box {
+    background: rgba(108,99,255,.08);
+    border: 1px solid rgba(108,99,255,.2);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    font-size: .875rem;
+    color: #c4c0ff;
+    line-height: 1.6;
+  }
+  .modal-body .tools-box {
+    background: rgba(0,212,170,.06);
+    border: 1px solid rgba(0,212,170,.18);
+    border-radius: 10px;
+    padding: .9rem 1rem;
+    margin-bottom: 1rem;
+    font-size: .85rem;
+    color: var(--accent2);
+  }
+
+  /* ── TEST STYLES ── */
+  .test-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    transition: transform .25s, border-color .25s;
+  }
+  .test-card:hover { transform: translateY(-3px); border-color: rgba(255,165,0,.3); }
+  .test-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #f39c12, #e67e22);
+  }
+  .test-card { position: relative; overflow: hidden; }
+  .test-card-title { font-size: .98rem; font-weight: 600; color: var(--text); }
+  .test-card-info { font-size: .82rem; color: var(--muted); }
+
+  /* Test modal inner */
+  .test-question {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .test-q-text {
+    font-size: .92rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: .85rem;
+    line-height: 1.6;
+  }
+  .test-q-num {
+    font-size: .75rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: .06em;
+    margin-bottom: .4rem;
+  }
+  .test-btn-row {
+    display: flex;
+    gap: 10px;
+  }
+  .test-yn-btn {
+    flex: 1;
+    padding: 10px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .test-yn-btn:hover:not([disabled]) {
+    background: rgba(255,255,255,.07);
+    color: var(--text);
+    border-color: rgba(255,255,255,.2);
+  }
+  .test-yn-btn[disabled] { cursor: default; }
+  .test-yn-btn.correct {
+    background: rgba(0,212,170,.15);
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+  .test-yn-btn.wrong {
+    background: rgba(239,68,68,.12);
+    border-color: #ef4444;
+    color: #f87171;
+  }
+  .test-yn-btn.missed {
+    background: rgba(0,212,170,.07);
+    border-color: rgba(0,212,170,.3);
+    color: rgba(0,212,170,.5);
+  }
+  .test-feedback {
+    font-size: .8rem;
+    margin-top: .5rem;
+    font-weight: 600;
+    min-height: 18px;
+  }
+  .test-feedback.ok { color: var(--accent2); }
+  .test-feedback.fail { color: #f87171; }
+
+  .test-result-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .test-result-score {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent2);
+  }
+  .test-result-label { font-size: .85rem; color: var(--muted); }
+  .test-reset-btn {
+    margin-left: auto;
+    background: rgba(108,99,255,.15);
+    border: 1px solid rgba(108,99,255,.3);
+    border-radius: 8px;
+    padding: 7px 14px;
+    color: #a099ff;
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .test-reset-btn:hover { background: rgba(108,99,255,.25); }
+
+  @media (max-width:600px) {
+    .work-grid { grid-template-columns: 1fr; }
+    .modal-box { max-height: 95vh; border-radius: 14px 14px 0 0; align-self: flex-end; }
+    .modal-header { padding: 1.2rem; }
+    .modal-body { padding: 1rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Сандық <span>Технологиялар</span></div>
+  <ul class="nav-pills" id="nav-pills">
+    <li><a href="#home">Басты</a></li>
+    <li><a href="#l1">1</a></li><li><a href="#l2">2</a></li><li><a href="#l3">3</a></li>
+    <li><a href="#l4">4</a></li><li><a href="#l5">5</a></li><li><a href="#l6">6</a></li>
+    <li><a href="#l7">7</a></li><li><a href="#l8">8</a></li><li><a href="#l9">9</a></li>
+    <li><a href="#l10">10</a></li><li><a href="#l11">11</a></li>
+    <li><a href="#zerth" style="color:var(--accent2)">Зертхана</a></li>
+    <li><a href="#prakt" style="color:#ffa500">Практика</a></li>
+    <li><a href="#tests" style="color:#f472b6">Тесттер</a></li>
+  </ul>
+</nav>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge">11 Дәріс · 11 Зертхана · 11 Практика · Тесттер</div>
+  <h1>Сандық<br><em>Технологиялар</em></h1>
+  <p>Бұлттық технологиялар, мобильді қосымшалар, жасанды интеллект және Қазақстандағы цифрландыру бойынша дәрістер жинағы.</p>
+  <div class="hero-grid">
+    <a href="#l1" class="hero-card"><div class="hero-card-num">01 ДӘРІС</div><div class="hero-card-title">Бұлттық технологиялар</div></a>
+    <a href="#l2" class="hero-card"><div class="hero-card-num">02 ДӘРІС</div><div class="hero-card-title">Қолдану салалары</div></a>
+    <a href="#l3" class="hero-card"><div class="hero-card-num">03 ДӘРІС</div><div class="hero-card-title">Деректер қоймасы</div></a>
+    <a href="#l4" class="hero-card"><div class="hero-card-num">04 ДӘРІС</div><div class="hero-card-title">Бұлтта жұмыс</div></a>
+    <a href="#l5" class="hero-card"><div class="hero-card-num">05 ДӘРІС</div><div class="hero-card-title">Мобильді қосымша</div></a>
+    <a href="#l6" class="hero-card"><div class="hero-card-num">06 ДӘРІС</div><div class="hero-card-title">Жүктеу және орнату</div></a>
+    <a href="#l7" class="hero-card"><div class="hero-card-num">07 ДӘРІС</div><div class="hero-card-title">Блоктар мен циклдер</div></a>
+    <a href="#l8" class="hero-card"><div class="hero-card-num">08 ДӘРІС</div><div class="hero-card-title">Smart технологиялар</div></a>
+    <a href="#l9" class="hero-card"><div class="hero-card-num">09 ДӘРІС</div><div class="hero-card-title">Интеллект түрлері</div></a>
+    <a href="#l10" class="hero-card"><div class="hero-card-num">10 ДӘРІС</div><div class="hero-card-title">Жасанды интеллект</div></a>
+    <a href="#l11" class="hero-card"><div class="hero-card-num">11 ДӘРІС</div><div class="hero-card-title">Цифрландыру</div></a>
+  </div>
+</section>
+
+<!-- ── LECTURE 1 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-meta">
+      <div class="section-tag">01 · Дәріс</div>
+      <h1 class="section-title">Бұлттық технологиялар</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>Бұлттық технологиялар туралы жалпы түсінік</li>
+      <li>Бұлттық провайдер</li>
+      <li>Бұлттық технологиялардың қызмет көрсету модельдері</li>
+      <li>Бұлттық технологиялардың артықшылығы мен кемшіліктері</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <p>Әлем жылдам өзгеріп жатыр. Осындай әлемге бейімделу үшін, адам ұтқыр, белсенді әрі икемді болуы керек. Егер ақпараттық технологиялар әлеміндегі жаңалықтарды қадағаласаң, оның тез дамып келе жатқан салалардың бірі екенін байқайсың. Жаңа технологиялар, жаңа құрылғылар мен программалар пайда болып жатыр.</p>
+
+    <blockquote><strong>Бұлттық технологиялар (Cloud technologies)</strong> — компьютерлік ресурстардың көмегімен Интернет пайдаланушыға онлайн-сервис ретінде ұсынылатын цифрлық деректерді өңдеуге мүмкіндік беретін технологиялар.</blockquote>
+
+    <p>Қолданушы есептеу технологиясының арқасында шапшаң жауап алады. Бұлттық технологиялар пайдаланушыға қосымшаларды өз құрылғысына орнатпай да, деректерге қол жеткізу мүмкіндігін береді, себебі барлық қызметті сервер ұсынады.</p>
+
+    <div class="info-card"><strong>Тарихи деректер.</strong> «Бұлттық есептеулер» ұғымы алғаш рет 1970 жылы американдық ғалым Джозеф Карл Робнетт Ликлайдердің ARPANET желісінің құрылуына жауапты болуынан пайда болған. Ал «Бұлттық есептеулер» термині 1960 жылы Джон Маккартидің тұжырымынан кейін пайда болды.</div>
+
+    <h2>Бұлттық провайдер</h2>
+    <p><strong>Бұлттық провайдер</strong> (Cloud provider) — бұлттық есептеулер негізінде қызмет көрсететін компания, ол әртүрлі виртуалды ресурстың автоматтандырылған басқару түрлерін жеткізуші. 2002 жылы Amazon компаниясы бұлттық веб-сервисті әзірледі. 2006 жылы Amazon «Elastic Compute cloud» (EC2) сервисін іске қосты.</p>
+
+    <p>Дүниежүзілік нарықта бұлттық технологияларды қолданысқа енгізген компаниялар: <strong>IBM, Microsoft, Google, HP, Atos, Cap Gemini</strong>, ал Қазақстандық компаниялардан «Қазақтелеком» АҚ ұсынған Microsoft Hosted Exchange, SmartCloud, mycloud.kz және басқалары.</p>
+
+    <h2>Қызмет көрсету модельдері</h2>
+
+    <h3>IaaS — Инфрақұрылым қызметі ретінде</h3>
+    <p>Пайдаланушы өзіне керекті инфраортаны жалға алу мүмкіндігіне ие болады. Бұлттық провайдер серверді, сақтау қоймасын, желі және виртуалдандыру ресурстарын қамтамасыз етеді. Мысалдар: Amazon EC2, Google Cloud Storage, Microsoft Azure, IBM Cloud, Oblako.kz.</p>
+
+    <h3>PaaS — Платформа қызметі ретінде</h3>
+    <p>Пайдаланушы бұлттық провайдерлермен бірлесіп жұмыс істеу мүмкіндігіне ие болады. Мысалдар: Amazon Web Services (AWS), Microsoft Azure, Google App Engine, OpenShift.</p>
+
+    <h3>SaaS — Программалық жасақтама қызметі ретінде</h3>
+    <p>Қолданушы «бұлттарда орналасқан» программалармен жұмыс істеу мүмкіншілігіне ие болатын модель түрі. Тұтынушы тек бұлттық сервисті қолданғаны үшін ғана айлық жарна төлейді. Мысалдар: Google Apps, Box.net, icloud.com, Яндекс.Диск, mail.kz.</p>
+
+    <h3>CaaS — Коммуникациялық қызмет</h3>
+    <p>Интернет желісі немесе кез келген IP-желісі (VoIP) бойынша сигнал беруді, хабарлама алмасуды, видеоконференцияларды қамтамасыз ететін кәсіпорын үшін бұлтта құрылған коммуникациялық шешім.</p>
+
+    <h3>DaaS, HaaS, WaaS, MaaS</h3>
+    <p><strong>DaaS</strong> — тұтынушылар толығымен стандартталған «виртуалды жұмыс орнын» алады. <strong>HaaS</strong> — виртуалдандыру технологиясын пайдалана отырып жабдықтың есептеу ресурстарын ұсыну. <strong>WaaS</strong> — тұтынушыға оңтайлы ортаны қамтамасыз ететін жұмыс ортасын ұйымдастыру. <strong>MaaS</strong> — мониторингтеу және қауіпсіздікті қамтамасыз ету үшін бұлтта программалық қамсыздандырумен қызмет.</p>
+
+    <h2>Артықшылықтары мен кемшіліктері</h2>
+    <table>
+      <thead><tr><th>Артықшылықтары</th><th>Кемшіліктері</th></tr></thead>
+      <tbody>
+        <tr><td>Кез келген құрылғы арқылы басқарылады</td><td>Интернет болмаса жұмыс шектеледі</td></tr>
+        <tr><td>Көптеген программалар тегін немесе қолжетімді бағада</td><td>Бұлттық программалар баяу жұмыс жасайды</td></tr>
+        <tr><td>Арнайы операциялық жүйені талап етпейді</td><td>Ақпараттың зақымдалу қаупі бар</td></tr>
+        <tr><td>Кез келген жерде, кез келген уақытта қолжетімді</td><td>Тегін кеңістік шектеулі</td></tr>
+        <tr><td>Бірлескен жұмысты жеңілдетеді</td><td>Кейбіреулері стандартқа сай емес</td></tr>
+        <tr><td>Ақпарат автоматты сақталады және резервті көшірме жасайды</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="questions">
+    <h3>Бақылау сұрақтары</h3>
+    <ol>
+      <li>Бұлттық технологиялар деген не?</li>
+      <li>Бұлттық технологияларды ұсынатын негізгі қызметтерді ата.</li>
+      <li>Күнделікті өмірде қолданылатын бұлттық есептеулерге мысалдар келтір.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── LECTURE 2 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-meta">
+      <div class="section-tag">02 · Дәріс</div>
+      <h1 class="section-title">Бұлттық технологияларды қолдану салалары</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>Бұлттық технологиялардың мақсатына қарай түрлері</li>
+      <li>Бұлттық технологияларды қолдану салалары</li>
+      <li>Бұлттық сервистерге қойылатын талаптар</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <p>IT технологиялар дамыған сайын, тұтынушылардың сұраныстары артып келеді. Бұлттық технологиялардың қолдану салалары анағұрлым ұлғая түсуде.</p>
+
+    <h2>Бұлттық технологиялардың түрлері</h2>
+    <p><strong>Бұлттық технологиялар мақсатына қарай төрт түрге бөлінеді:</strong></p>
+
+    <h3>1. Жеке бұлттар (Private cloud)</h3>
+    <p>Жеке бұлтты дербес басқара алатын кәсіпорынның өзіне ғана, сондағы жеке тұлғалар мен тұтынушыларының жұмыс істеуіне арналған инфрақұрылым.</p>
+
+    <h3>2. Қоғамдық бұлттар (Public cloud)</h3>
+    <p>Көпшіліктің Интернетте еркін жұмыс істеуіне арналған инфрақұрылым. Коммерциялық, ғылыми және үкіметтік ұйымдардың меншігінде болуы мүмкін. Мысалдар: Facebook, Twitter, Google, Яндекс.</p>
+
+    <h3>3. Ортақ бұлттар (Community cloud)</h3>
+    <p>Ортақ мақсаттары бар қоғамдық тұтынушыларға арналған инфрақұрылым. Кез келген компания мен жеке тұтынушы қолданушы бола алады.</p>
+
+    <h3>4. Аралас бұлттар (Hybrid cloud)</h3>
+    <p>Екі немесе одан көп бұлт түрлерінің аралас үйлесімі. Географиялық түрде әр жерде орналасқан филиалдары бар ірі компаниялар пайдаланады.</p>
+
+    <h2>Қолдану салалары</h2>
+
+    <h3>Білім беру саласы</h3>
+    <p>Бұлттық технологиялар білім беру үдерісінде мынадай мақсаттарда қолданылады:</p>
+    <ul>
+      <li>Оқушылардың бірлескен жұмысын ұйымдастыру</li>
+      <li>Мұғалім тапсырма беріп, есептемелерді тексереді</li>
+      <li>Электрондық күнделік (Kundelik) — 2016 жылдан бастап Қазақстанда іске қосылған</li>
+    </ul>
+
+    <h3>Медицина саласы</h3>
+    <p>«Бұлт» медицинаға еніп, оны жаңа деңгейге көтерді. Медициналық құжаттарды жүргізу мен жүйелеу жеңілдеді. Дәрігерлер арасында ақпарат алмасудың жедел жүйесі науқастарға күтім жасау сапасын жақсартты. Мысалдар: CareCloud, Oracle, Agfa Healthcare, Damumed.</p>
+
+    <h3>Логистика саласы</h3>
+    <p>Бұлттық технологиялар мердігерлер үшін ашық тендер өткізуге, ең ыңғайлы маршруттарды анықтауға, тауар жеткізуді бақылауда ұстауға мүмкіндік береді.</p>
+
+    <h3>Банк саласы</h3>
+    <p>Банктер шығындарды қысқарту үшін инновациялық технологияларды қолдануда. Деректерді сақтаудың бұлттық сервистері қаржы процестерін автоматтандыруға бағытталған. Мысалдар: Microsoft Hosted SharePoint, oblako.kz, 1С Онлайн.</p>
+
+    <h3>Сауда саласы</h3>
+    <p>Ритейлде кассалық чектерден алынған ақпарат, бейілділік карталарының деректері, дүкенге келушілердің саны, қоймалардағы тауардың көлемі сияқты мәлімет өңделеді. Бұлттық сервистер процестерді оңтайландыру мен шығындарды азайтуға бағытталған.</p>
+
+    <h2>Бұлттық сервистерге қойылатын талаптар</h2>
+    <ol>
+      <li><strong>Өзіне-өзі қызмет көрсету ыңғайлылығы</strong> — қолданушы автоматты түрде өзіне көрсетілетін қызметтерді басқара алу мүмкіндігі.</li>
+      <li><strong>Жылдамдық</strong> — бұлттық ресурстар интернет желі жылдамдығымен ілесе алуы.</li>
+      <li><strong>Жедел реакция</strong> — тұтынушыға берілетін бұлт ресурстарының көлемін тез және икемді түрде өзгерте алу мүмкіндігі.</li>
+    </ol>
+  </div>
+
+  <div class="questions">
+    <h3>Бақылау сұрақтары</h3>
+    <ol>
+      <li>Бұлттық технологиялар мақсатына қарай неше түрге бөлінеді?</li>
+      <li>Ойындардағы бұлттық технологияларға мысалдар келтіріңіз.</li>
+      <li>Бұлттық технологияларды тағы қандай салаларда, қалай қолданады?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── LECTURE 3 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-meta">
+      <div class="section-tag">03 · Дәріс</div>
+      <h1 class="section-title">Бұлттық деректер қоймасы</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>Бұлттық қойма</li>
+      <li>Бұлттық қойма түрлері</li>
+      <li>Google Apps қызмет түрі</li>
+      <li>Google Диск</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <p>Қазір қажетті файлдарды тасымалдаушы құралдар арқылы (CD-ROM, DVD-ROM, флеш-жады, қатқыл диск т.б.) үнемі алып жүрудің қажеті жоқ. Керекті құжаттарды арнайы бұлттық қоймаларда сақтауға болады.</p>
+
+    <blockquote><strong>Бұлттық деректер қоймасы</strong> (cloud storage) — онлайн қойманың үлгісі, арнайы сатып алынған немесе жалға алынған жеке серверлерде деректерді қауіпсіз түрде сақтау моделі.</blockquote>
+
+    <h2>Бұлттық қойма түрлері</h2>
+    <table>
+      <thead><tr><th>№</th><th>Қойманың атауы</th><th>Тегін көлемі</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Mega</td><td>50 ГБ</td></tr>
+        <tr><td>2</td><td>Mail бұлт</td><td>25 ГБ</td></tr>
+        <tr><td>3</td><td>Google Диск</td><td>15 ГБ</td></tr>
+        <tr><td>4</td><td>Яндекс.Диск</td><td>10 ГБ</td></tr>
+        <tr><td>5</td><td>Box.net</td><td>10 ГБ</td></tr>
+        <tr><td>6</td><td>OneDrive (Microsoft)</td><td>5 ГБ</td></tr>
+        <tr><td>7</td><td>iCloud Drive (Apple)</td><td>5 ГБ</td></tr>
+        <tr><td>8</td><td>SugarSync</td><td>5 ГБ</td></tr>
+        <tr><td>9</td><td>OpenDrive</td><td>5 ГБ</td></tr>
+        <tr><td>10</td><td>Dropbox</td><td>2 ГБ</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Бұлттық деректер қоймасының тиімділігі</h2>
+    <ul>
+      <li>Сақтық көшірмесін жасайды</li>
+      <li>Техникалық құрылғылардың арнайы жадында деректерді сақтауды қажет етпейді</li>
+      <li>Сақталған деректер көлеміне шектеулер жоқ (тарифтік жоспар бойынша)</li>
+      <li>Ақпаратқа бірлесіп қолжеткізуге болады</li>
+      <li>Ақпараттарды вирустардан және рұқсатсыз қол сұғудан қорғайды</li>
+    </ul>
+
+    <h2>Google Apps қызмет түрлері</h2>
+    <p>Google компаниясы ұсынған қосымша қызмет түрлерін пайдалану үшін Google.com немесе https://www.google.com/ сілтемесі арқылы өтуге болады.</p>
+
+    <h3>Gmail — электронды пошта</h3>
+    <p>Қорғалған корпоративтік электронды пошта. Деректерді қауіпсіз сақтайтын, жіберілген хаттар мен келген хаттар туралы хабарлайтын қызмет.</p>
+
+    <h3>Google Диск</h3>
+    <p><strong>Google Drive</strong> — файлдар хостингі және оңай басқару үшін қауіпсіз деректерді сақтау кеңістігі. Функциялары: файлдарды жүктеу, сақтау, ортақ пайдалану, резервті көшірме жасау және ортақ өңдеу.</p>
+
+    <h3>Google Calendar — онлайн күнтізбе</h3>
+    <p>Бірлескен жұмыс үшін онлайн күнтізбелер. Кездесулерді ыңғайлы жоспарлауға, тиімді уақытты таңдау үшін достардың кестесімен оңай салыстыруға мүмкіндік береді.</p>
+
+    <h3>Google Maps — карталар жинағы</h3>
+    <p>Жер планетасының картасы мен спутниктің суреттері. Көрнекті орындар, ұйымдар белгілері бар картадан ақпарат іздеу үшін пайдаланылады.</p>
+
+    <h3>Google Translate — аудармашы</h3>
+    <p>191 тілге аудару мүмкіндігі бар тегін онлайн аударма қызметі. Статистикалық машиналық аударма бір тілдің сөздігі мен грамматикасын екіншісіне аударады.</p>
+
+    <h3>Google Hangouts</h3>
+    <p>Онлайн түрде қоңырау шалу, хат жіберу немесе видеоконференция жасау мүмкіндігі бар байланыс қызметі.</p>
+
+    <h2>Google Дискінің жұмыс ортасы</h2>
+    <ul>
+      <li><strong>Жеке Drive</strong> — бұлттық қоймаға жүктелген барлық файлдар мен бумалар тізімі</li>
+      <li><strong>Маған қолжетімді</strong> — өзге пайдаланушылар қолжетімдік ұсынған файлдар</li>
+      <li><strong>Соңғы</strong> — жақында жұмыс істеген файлдар мен бумалар</li>
+      <li><strong>Сақтық көшірмелер</strong> — сақтық көшірмелер жасаған тізімдер</li>
+    </ul>
+  </div>
+
+  <div class="questions">
+    <h3>Бақылау сұрақтары</h3>
+    <ol>
+      <li>Бұлттық деректер қоймасы дегеніміз не?</li>
+      <li>Қандай бұлттық қоймалардың түрлерін білесіңдер?</li>
+      <li>Google компаниясы ұсынған қосымша қызмет түрлері қандай?</li>
+      <li>Google Диск дегеніміз не?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── LECTURE 4 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-meta">
+      <div class="section-tag">04 · Дәріс</div>
+      <h1 class="section-title">Бұлттық технологиялар ортасында жұмыс</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>Бұлттық технологиялар ортасында құжаттармен жұмыс жасау</li>
+      <li>Бұлттық технологиялар ортасында жұмыс жасаудың артықшылықтары</li>
+      <li>Google Docs қосымшасы</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <p>Интернет желісі арқылы кез келген құрылғыда стандартты мәтіндік құжаттар, кестелер, презентациялар және басқа файлдарды қашықтан бірлесіп өңдеу мүмкіндігі бұлттық технологиялардың заманауи қызмет түрлерінің арқасында жүзеге асып жатыр.</p>
+
+    <h2>Артықшылықтары</h2>
+
+    <h3>Қолжетімділік</h3>
+    <p>Интернет желіге қосылған жұмыс жасау қолжетімдігі.</p>
+
+    <h3>Мобильділік</h3>
+    <p>Пайдаланушы құжаттармен жұмыс жасау үшін бір тұрақты жұмыс орнымен шектелмейді, әлемнің кез келген нүктесінен басқарып, қадағалай алады.</p>
+
+    <h3>Үнемділік</h3>
+    <p>Пайдаланушыға қажетті программалық жасақтамаларды орнатудың қажеті жоқ, барлық қызмет түрлері бір аппараттық жүйеде біріктірілген.</p>
+
+    <h3>Икемділік</h3>
+    <p>Провайдерлер барлық қажетті ресурстардың автоматты түрде шешімін тауып, жұмыс бойынша қолайлы жағдай жасайды.</p>
+
+    <h3>Жоғары технология</h3>
+    <p>Үлкен есептеу қуаты, деректерді сақтау, талдау және өңдеу үшін қолданушының қарамағына беріледі.</p>
+
+    <h3>Сенімділік</h3>
+    <p>Кейбір сарапшылар ауқымды желілік ресурстарына қарағанда бұлттық технологиялардың қызмет түрлерін әлдеқайда сенімді деп санайды.</p>
+
+    <h2>Google Құжаттар (Google Docs)</h2>
+    <p><strong>Google Құжаттар</strong> — көптеген функцияларды ұсынатын онлайн сервис. Негізгі міндеті — стандартты файлдармен онлайн түрде бірлескен орта құру.</p>
+
+    <p>Google Құжаттарды құру екі жолмен іске асады:</p>
+    <ol>
+      <li>Google қосымшалар тізімінен «Құжаттар» деп таңдау</li>
+      <li>Google Диск қызметінен «Құру» батырмасын басу</li>
+    </ol>
+
+    <h3>Мәтіндік құжат</h3>
+    <p>Бірнеше тұтынушыға қолжетімді нақты уақыт режимінде ортақ файлды өңдеу, құру және автоматты түрде сақтау ортасы. Microsoft Word, PDF, ODT, RTF, TXT және HTML форматтарында сақтауға болады.</p>
+
+    <h3>Кестелер (Google Sheets)</h3>
+    <p>Жұмыс жасау икемділігі мен бірлескен қолжетімдік мүмкіндіктері арқылы ерекшеленеді. Формулаларды автоматты толтыру функциясы уақытты үнемдейді. Кестеге енгізілген ақпараттар Google-дың алдыңғы қатарлы қауіпсіздік технологиялары арқылы қорғалады.</p>
+
+    <h3>Презентация (Google Slides)</h3>
+    <p>Дайын шаблон түрлерін ұсынатын, онлайн режимде бірнеше қолданушымен бірлесе отырып презентацияны түрлендіруге болатын орта. Видеоларды, суреттерді, сызбаларды және ауысу эффектілерін қосуға болады. Презентацияны бірлесіп өңдеудің үш түрі бар: бірге өңдеу, тек қарау немесе пікір қалдыру.</p>
+
+    <h3>Үлгілер / Формалар (Google Forms)</h3>
+    <p>Қатысушылардан онлайн тестілеу немесе сауалнама алу арқылы кері байланыс орнатуға арналған орта. Сауалнаманы құрып, қатысушыларға сілтеме тарату жеткілікті, ал жауаптар нақты уақыт режимінде бірыңғай кестеде пайда болады.</p>
+  </div>
+
+  <div class="questions">
+    <h3>Бақылау сұрақтары</h3>
+    <ol>
+      <li>Бұлттық технологиялар ортасында құжаттармен жұмыс жасаудың артықшылығы қандай?</li>
+      <li>Google Құжаттар туралы не білесіңдер?</li>
+      <li>Мәтіндік құжат деген не?</li>
+      <li>Үлгілер (Формы) қандай қызмет атқарады?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── LECTURE 5 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-meta">
+      <div class="section-tag">05 · Дәріс</div>
+      <h1 class="section-title">Мобильді қосымшаларды құру. Интерфейс</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>Мобильді қосымша</li>
+      <li>Мобильді қосымшаларды құру кезеңдері</li>
+      <li>MIT App Inventor визуалды әзірлеудің бұлттық ортасы</li>
+      <li>MIT App Inventor программалау тілінің интерфейсі</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <blockquote><strong>Мобильді қосымша</strong> (mobile app) — нақты платформа (iOS, Android, Windows Phone және т.б.) үшін әзірленген смартфондарда, планшеттерде және басқа да мобильді құрылғыларда жұмыс істеуге арналған программалық жасақтама.</blockquote>
+
+    <h2>Мобильді қосымшаларды құру кезеңдері</h2>
+    <ol>
+      <li>Мобильді қосымшаны құру мақсатын анықтау</li>
+      <li>Техникалық құралдарын түгендеу. Нақты смета құру</li>
+      <li>Брейнсторминг (миға шабуыл) және эскиздер</li>
+      <li>Интерфейс стилін таңдау</li>
+      <li>Қосымша дизайнын әзірлеу</li>
+      <li>Программалау</li>
+      <li>Қосымшаны жариялау және тестілеу</li>
+    </ol>
+
+    <h2>MIT App Inventor</h2>
+    <div class="info-card">
+      <strong>MIT App Inventor</strong> (http://ai2.appinventor.mit.edu/) — Java және Android SDK программалау тілін, алгоритмдеудің қарапайым негіздерін білуді талап етпейтін OS Android платформасына арналған қосымшаларды визуалды әзірлеудің бұлттық ортасы.
+    </div>
+
+    <p>MIT App Inventor-де жұмыс істеу үшін <strong>Google немесе Google Apps аккаунты</strong> болу қажет, ал программаларды құру программалық код блоктарын пайдалану арқылы визуалды режимде жүзеге асырылады.</p>
+
+    <h2>MIT App Inventor интерфейсі</h2>
+    <p>MIT App Inventor программалау тілінің интерфейсі <strong>екі негізгі бөліктен</strong> тұрады: дизайнер және блоктардың редакторы.</p>
+
+    <h3>Дизайнер режимі</h3>
+    <p>Дизайнер қолданба интерфейсін жасауға арналған. Негізгі элементтер:</p>
+    <ul>
+      <li><strong>Палитра</strong> — қосымша компонентінің жиынтығы</li>
+      <li><strong>Көру</strong> — мобильді қосымшаның экраны</li>
+      <li><strong>Компоненттер</strong> — жобадағы компоненттер тізімі</li>
+      <li><strong>Медиа</strong> — пайдаланылатын медиафайлдар тізімі</li>
+    </ul>
+
+    <p>Android құрылғысының датчиктеріне қосылуға арналған батырмалар, суреттер, мәтін, мәтінді енгізу өрістері сияқты функционалдық элементтер <strong>компоненттер</strong> деп аталады. <strong>Акселерометр</strong> — ұшақ, ракета, кеме, автокөліктің үдеу, баяулау шамасын көрсететін аспап.</p>
+
+    <h3>Блоктар режимі</h3>
+    <p>Блоктар мобильді қосымшаның логикасын программалау үшін қолданылады. Блоктардың негізгі топтары:</p>
+
+    <h3>Кірістірілген блоктар</h3>
+    <ul>
+      <li><strong>Басқару</strong> — тармақталу, цикл, бірнеше экранмен жұмыс</li>
+      <li><strong>Логика</strong> — логикалық функцияларды пайдалану блоктары</li>
+      <li><strong>Математика</strong> — математикалық блоктар жиынтығы</li>
+      <li><strong>Мәтін</strong> — мәтіндік блоктар жиынтығы</li>
+      <li><strong>Массивтер</strong> — тізімдермен жұмыс жасауға арналған блоктар</li>
+      <li><strong>Түстер</strong> — түстермен жұмыс жасайтын блоктар</li>
+      <li><strong>Айнымалылар</strong> — глобальді және локальді айнымалылардың мәнін анықтауға мүмкіндік беретін блоктар</li>
+      <li><strong>Процедуралар</strong> — рәсімдер мен функцияларды айқындауға мүмкіндік беретін блоктар</li>
+    </ul>
+
+    <h3>Әрекет блоктары (Screen1)</h3>
+    <p>Нақты қосымшаның компоненттерінің әрекеттерін анықтайды. Қажетті компонентті таңдағанда, қолжетімді блоктар көрсетіледі.</p>
+
+    <h3>Кез келген компонент</h3>
+    <p>Бұл блоктар тобы қосымшада бір типті компоненттің көп санын ұйымдастыруға және басқаруға мүмкіндік береді.</p>
+  </div>
+
+  <div class="questions">
+    <h3>Бақылау сұрақтары</h3>
+    <ol>
+      <li>Мобильді қосымша дегеніміз не?</li>
+      <li>Қосымшаны құрудың қандай кезеңдерін білесіңдер?</li>
+      <li>MIT App Inventor программалау тілінің интерфейсі қандай негізгі бөліктерден тұрады?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── LECTURE 6 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-meta">
+      <div class="section-tag">06 · Дәріс</div>
+      <h1 class="section-title">Мобильді қосымшаны жүктеу және орнату жолдары</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>Мобильді қосымшаны құрылғыға жүктеу жолдары</li>
+      <li>Мобильді қосымшаларды мобильді құрылғы көмегімен тестілеу</li>
+      <li>Мобильді қосымшаның QR-кодын сканерлеу арқылы жүктеу</li>
+      <li>aiStarter эмуляторының көмегімен тестілеу</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <p>Тестілеу және өзгерістер енгізу мобильді құрылғының көмегімен жүргізіледі. Мобильді қосымшаны әзірлеу үшін ДК немесе ноутбук, ал өзгерістер енгізу және тестілеу үшін MIT App Inventor Companion алдын ала орнатылған қосымшасы бар мобильді құрылғы қолданылады.</p>
+
+    <h2>Мобильді қосымшаны жүктеу жолдары</h2>
+
+    <h3>1. Бастапқы кодта (.aia форматы)</h3>
+    <p>.aia пішіміндегі бастапқы код қосымшаны өңдеуге мүмкіндік береді. Бастапқы код «Жобалар / Таңдалған жобаларды менің компьютеріме экспорттау» мәзірінен іске асырылады.</p>
+
+    <h3>2. Орындалатын файл түрінде (.apk форматы)</h3>
+    <p>Қосымшаның .apk файлы App Inventor-де «Құру → Қосымша App (.apk файлын компьютерге сақтау)» мәзірінде жасалады. .apk файлы — құрылғыда жұмыс істейтін, орындалатын программа.</p>
+
+    <h3>3. QR-код арқылы жүктеу</h3>
+    <p>«Құру → Қосымша» командалары арқылы іске асырылады.</p>
+
+    <h2>Wi-Fi арқылы мобильді құрылғымен тестілеу</h2>
+    <p>Егер OS Android орнатылған мобильді құрылғы және Wi-Fi байланыс бар болса:</p>
+    <ol>
+      <li>Мобильді құрылғыға Google Play дүкенінен <strong>MIT AI2 Companion App</strong> программасын жүктеп, орнату</li>
+      <li>Компьютерді және мобильді құрылғыны Интернет желісіне қосу</li>
+      <li>Компьютерде жобаны ашып, мәзірден «Қосылу → AI Көмекшісін» таңдау</li>
+      <li>Компьютер экранында тестіленетін қосымшаның QR-коды пайда болады</li>
+      <li>Мобильді құрылғыда MIT AI2 Companion программасын іске қосып, «Scan QR-кoдe» таңдау</li>
+    </ol>
+
+    <div class="info-card">QR-коды сканерленгеннен кейін, қосымша мобильді құрылғыда пайда болады.</div>
+
+    <h2>Эмулятор арқылы тестілеу (мобильді құрылғы болмаса)</h2>
+    <ol>
+      <li><strong>App Inventor Setup Software</strong> арнайы программалық жасақтама құралын жүктеу және орнату</li>
+      <li><strong>aiStarter</strong> қосымшасын іске қосу (тек Windows және GNU/Linux үшін)</li>
+      <li>aiStarter сәтті іске қосылса, тиісті көрініс терезесі көрсетіледі</li>
+      <li>MIT App Inventor Жоба терезесіне көшіп, мәзірден «Қосылу → Эмулятор» таңдау</li>
+      <li>Эмулятор терезесі ашылады</li>
+    </ol>
+  </div>
+
+  <div class="questions">
+    <h3>Бақылау сұрақтары</h3>
+    <ol>
+      <li>Мобильді құрылғы деген не?</li>
+      <li>Қосымшаны құрылғыға жүктеудің қандай жолдарын білесіңдер?</li>
+      <li>Тестіленетін мобильді қосымшаның QR-кодын қалай құру керек?</li>
+      <li>Мобильді құрылғы болмаған жағдайда мобильді қосымшаны тестілеу қалай жүзеге асырылады?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── LECTURE 7 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l7">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div class="section-meta">
+      <div class="section-tag">07 · Дәріс</div>
+      <h1 class="section-title">Блоктар мен циклдерді пайдалана отырып мобильді қосымша құру</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>Цикл</li>
+      <li>Блоктарды программалау</li>
+      <li>Санауышы бар циклмен жұмыс</li>
+      <li>Шартты цикл</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <blockquote><strong>Цикл</strong> — алгоритмнің немесе программаның бірнеше рет орындалатын бөлігі. Ол — берілген айнымалы белгілі бір мәнге жеткенше немесе бір көрсетілген шарт орындалып болғанша атқарылатын программадағы бірнеше рет қайталау.</blockquote>
+
+    <p>Көптеген есептерді шешу алгоритмдері циклдік болады, яғни нәтижеге жету үшін әрекеттердің белгілі бір реттілігі бірнеше рет орындалуы тиіс.</p>
+
+    <blockquote><strong>Циклдік алгоритм</strong> — берілген шарт орындалғанға дейін қайталануы тиіс әрекеттердің сипаттамасы. Циклдік алгоритм программалауда маңызды орын алады, өйткені көптеген есептерде қолданылады.</blockquote>
+
+    <h2>Санауышы бар циклмен жұмыс — Факториал есептеу</h2>
+    <p>Санауышы бар цикл арқылы санның факториалын есептеу мысалы. <strong>Дизайнер режимімен жұмыс — Компоненттердің қасиеттерін түзету.</strong></p>
+
+    <p>Экранда мына компоненттерді орналастырамыз:</p>
+
+    <h3>Жазу1 компоненті</h3>
+    <ul>
+      <li>Қаріп өлшемі: 24</li>
+      <li>Мәтін: «Факториал»</li>
+      <li>Ені: Экран бойынша толтыру (Наполнить родительский)</li>
+      <li>Мәтінді туралау: центр</li>
+    </ul>
+
+    <h3>Жазу2 компоненті</h3>
+    <ul>
+      <li>Қаріп өлшемі: 16</li>
+      <li>Мәтін: «N саны»</li>
+    </ul>
+
+    <h3>Мәтін1 компоненті</h3>
+    <ul>
+      <li>Ені: Экран бойынша толтыру</li>
+      <li>Ойға салу (Подсказка): «Санды енгіз»</li>
+    </ul>
+
+    <h3>Жазу3 компоненті</h3>
+    <ul>
+      <li>Қаріп өлшемі: 16</li>
+      <li>Мәтін: «N санының факториалы»</li>
+    </ul>
+
+    <h3>Мәтін2 компоненті</h3>
+    <ul>
+      <li>Ені: Экран бойынша толтыру</li>
+      <li>Ойға салу: «Мұнда нәтиже пайда болады»</li>
+    </ul>
+
+    <h3>Батырма1 компоненті</h3>
+    <ul>
+      <li>Ені: Экран бойынша толтыру</li>
+      <li>Мәтін: «Шығар»</li>
+    </ul>
+  </div>
+
+  <div class="questions">
+    <h3>Бақылау сұрақтары</h3>
+    <ol>
+      <li>Цикл дегеніміз не?</li>
+      <li>Шартты цикл қалай жұмыс істейді?</li>
+      <li>Санауышы бар цикл үшін қандай блоктар қолданылады?</li>
+      <li>Қандай пайдалы математикалық мобильді қосымшаларды білесіңдер?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── LECTURE 8 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l8">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div class="section-meta">
+      <div class="section-tag">08 · Дәріс</div>
+      <h1 class="section-title">Smart — технологиялар</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>Smart — технологияларға жалпы түсінік</li>
+      <li>Smart-қызметтерді пайдалану</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <blockquote><strong>SMART технологиясы</strong> — жүзеге асатын мақсаттарды қалыптастыру үшін заманауи тәсіл. Яғни, ақылды технология, ақылды техника, пайдалануға ыңғайлы, мейлінше ықшам, көп функциялы құрылғылар.</blockquote>
+
+    <p>Педагогикалық үдеріс тұрғысынан қарастырсақ, оқытудың бұл түрі электронды оқыту, мобильді оқыту, кез келген жерде, кез келген ортада оқыту деген мағынада жұмсалады.</p>
+
+    <h2>Smart технологиясы туралы</h2>
+    <p><strong>SMART</strong> ағылшын тілінен аударғанда «ақылды» деген мағынаны білдіреді. Қазіргі таңда Smart технологиясын өндірушілер — <strong>АҚШ, Канада, Оңтүстік Корея</strong> елдері. Қазір елордамызда да Smart мектептер қалыптасып келеді.</p>
+
+    <p>Бүгінгі таңда кез келген мұғалім интерактивті технологияларды пайдалану саласында құзыретті болуы қажет. Интерактивті технологиялар — ақпаратты ұсыну, мұғалімнің жұмысын жеңілдететін құрал ғана емес, сонымен қатар бүкіл білім беру үрдісін өзгерту құралы болып табылады.</p>
+
+    <h2>Smart технологиялардың қолданысы</h2>
+
+    <h3>Қалалық Smart технологиялар</h3>
+    <p>Қалада «ақылды» технологияларды енгізу мемлекет пен бизнес тарапынан да, тұтынушы тарапынан да айтарлықтай қаржылық шығындарды талап етеді. «Ақылды» технологияларды енгізу үшін нормативтік базаны қалыптастыру қажет.</p>
+
+    <h3>Білім берудегі Smart</h3>
+    <p>Білім беру бөлігіндегі Smart тұжырымдамасы ақылды тақта, экрандар, әлемнің кез келген нүктесінен интернетке кіру сияқты заманауи технологиялардың пайда болуына әкеледі. Бұл технологиялар контентті әзірлеу, оны жеткізу және өзектендіру процесін жаңаша құруға мүмкіндік береді.</p>
+
+    <p>Оқыту тек аудиторияда ғана емес, үйде де, кез-келген жерде де мүмкін болады. Білім беру процесін байланыстыратын негізгі элемент — белсенді білім беру контенті болып табылады, оның негізінде уақыт пен кеңістік шектерін алып тастауға мүмкіндік беретін бірыңғай репозиториялар құрылады.</p>
+
+    <h3>Интерактивті тақталар</h3>
+    <p>Интерактивті тақталарда жұмыс істеу кезінде білім алушылардың назарын аудару оңайға соғады, оқу материалдарын тез қабылдайды. Нәтижесінде әрбір студенттің оқу үлгерімі артады.</p>
+
+    <div class="info-card">
+      <strong>Мысал:</strong> Соңғы жылдары елімізде еңгізіліп жатқан балл қою жүйелері. Оқушы немесе студент болсын кез келген уақытта, қай жерде екендігіне қарамастан өз үлгерімін телефон арқылы көре алады. Бұрын студенттер ауыр кітаптармен оқыса, бүгінде желіден жаңартылып отыратын нұсқасын жүктей алады.
+    </div>
+  </div>
+
+  <div class="questions">
+    <h3>Бақылау сұрақтары</h3>
+    <ol>
+      <li>Smart — технология деген не?</li>
+      <li>Smart — технологиялардың салалардағы қолданысы қандай?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── LECTURE 9 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l9">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div class="section-meta">
+      <div class="section-tag">09 · Дәріс</div>
+      <h1 class="section-title">Интеллект түрлері</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>Контекстік интеллект</li>
+      <li>Эмоциялық интеллект</li>
+      <li>Шабыттандырушы ақыл</li>
+      <li>Физикалық интеллект</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <h2>1. Контекстік интеллект</h2>
+    <blockquote><strong>Контекстік интеллект</strong> — адамның қоршаған ортаны, жағдайды, әлеуметтік құрылымды және өзара қарым-қатынастарды түсіну және соған сәйкес әрекет ету қабілеті. Бұл интеллект адамның белгілі бір контексте дұрыс шешім қабылдауына, өз әрекеттерін реттеуге, өзгелермен тиімді байланыс орнатуға мүмкіндік береді.</blockquote>
+
+    <h3>Контекстік интеллекттің сипаттамалары</h3>
+    <ul>
+      <li><strong>Жағдайды дұрыс бағалау:</strong> Әлеуметтік, мәдени немесе кәсіби жағдайды дұрыс түсініп, осы негізде дұрыс әрекет ету</li>
+      <li><strong>Динамикалық ойлау:</strong> Құбылыстардың өзгермелі жағдайларда қалай дамитынын түсіну</li>
+      <li><strong>Контексте үйлесімді әрекет:</strong> Әртүрлі ортада өзін дұрыс ұстап, мүмкіндіктерді тиімді пайдалану</li>
+    </ul>
+
+    <h3>Қолдану салалары</h3>
+    <ul>
+      <li>Кәсіби ортада басқару мен шешім қабылдау</li>
+      <li>Әлеуметтік байланыстар мен адамдармен тиімді қарым-қатынас</li>
+    </ul>
+
+    <h2>2. Эмоциялық интеллект</h2>
+    <blockquote><strong>Эмоциялық интеллект (ЭИ)</strong> — адамның өз эмоцияларын және басқалардың эмоцияларын түсіну, басқару және осы эмоцияларды өз өмірінде пайдалану қабілеті. Эмоциялық интеллект жоғары адамдар басқа адамдармен жақсы қарым-қатынас орната алады және стрессті тиімді басқаруға қабілетті.</blockquote>
+
+    <h3>Эмоциялық интеллекттің құрамдас бөліктері</h3>
+    <ul>
+      <li><strong>Өзін-өзі тану:</strong> Өз эмоцияларын тану және дұрыс бағалау</li>
+      <li><strong>Өзін-өзі басқару:</strong> Эмоцияларға бақылау жасау және оларды дұрыс бағытта пайдалану</li>
+      <li><strong>Әлеуметтік хабардарлық:</strong> Басқалардың эмоцияларын сезіну және түсіну</li>
+      <li><strong>Қарым-қатынас дағдылары:</strong> Эмоцияларды басқару арқылы тиімді қарым-қатынас орнату</li>
+    </ul>
+
+    <h3>Қолдану салалары</h3>
+    <ul>
+      <li>Жеке өмірде және жұмыс ортасында адамдармен қарым-қатынас</li>
+      <li>Қиын жағдайларда өзін ұстау және стрессті басқару</li>
+      <li>Көшбасшылық және топтық жұмыста тиімділік</li>
+    </ul>
+
+    <h2>3. Шабыттандырушы ақыл</h2>
+    <blockquote><strong>Шабыттандырушы ақыл</strong> — шығармашылық қабілеттілікті арттыру, мотивацияны көтеру және өзіне және өзгелерге жоғары мақсаттарды орындауға бағытталған ақыл-ойдың түрі.</blockquote>
+
+    <h3>Шабыттандырушы ақылдың белгілері</h3>
+    <ul>
+      <li><strong>Шығармашылық ойлау:</strong> Әр түрлі идеяларды біріктіріп, жаңа жолдарды іздеу</li>
+      <li><strong>Мақсатқа ұмтылу:</strong> Өзінің жоғары мақсаттарына жетуге деген құлшыныс</li>
+      <li><strong>Табандылық:</strong> Қиындықтарға қарамастан алға ұмтылу</li>
+      <li><strong>Көшбасшылық:</strong> Басқаларды шабыттандырып, ынталандыру</li>
+    </ul>
+
+    <h3>Қолдану салалары</h3>
+    <ul>
+      <li>Шығармашылық сала (өнер, ғылым, бизнес)</li>
+      <li>Жеке және кәсіби даму</li>
+      <li>Көшбасшылық және топты басқару</li>
+    </ul>
+
+    <h2>4. Физикалық интеллект</h2>
+    <blockquote><strong>Физикалық интеллект</strong> — адамның дене қозғалыстарын тиімді басқару, өз денесін тыңдау және оған қамқорлық жасау қабілеті. Бұл интеллекттің көмегімен адам физикалық күш-қуатын, ептілігін, жылдамдығын және шыдамдылығын дамыта алады.</blockquote>
+
+    <h3>Физикалық интеллекттің элементтері</h3>
+    <ul>
+      <li><strong>Дене қозғалыстарының дәлдігі:</strong> Өз денесін тиімді басқару және қозғалыстарын үйлестіру</li>
+      <li><strong>Шыдамдылық және төзімділік:</strong> Дене күшін ұзақ уақыт бойы қолдану</li>
+      <li><strong>Ептілік:</strong> Физикалық тапсырмаларды орындауда шеберлік</li>
+      <li><strong>Денсаулыққа қамқорлық:</strong> Тұрақты жаттығулар, дұрыс тамақтану</li>
+    </ul>
+
+    <h3>Қолдану салалары</h3>
+    <ul>
+      <li>Спорт және дене шынықтыру</li>
+      <li>Биология, медицина және физиология</li>
+      <li>Күнделікті өмірде денсаулық сақтау</li>
+    </ul>
+
+    <h2>Қорытынды</h2>
+    <p>Интеллект әртүрлі аспектерде көрінеді: контекстік, эмоциялық, шабыттандырушы, физикалық. Әрбір тип адамның өмірінде өзіндік маңызға ие және оларды біріктіріп, өзімізді толыққанды дамытуға болады.</p>
+  </div>
+</section>
+
+<!-- ── LECTURE 10 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-meta">
+      <div class="section-tag">10 · Дәріс</div>
+      <h1 class="section-title">Жасанды интеллект</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>Жасанды интеллект</li>
+      <li>Жасанды интеллект және шешім қабылдау</li>
+      <li>ЖИ және жұмыс орындары</li>
+      <li>Робототехника және қызметтер</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <blockquote><strong>Жасанды интеллект (ЖИ)</strong> — адам сияқты ойлау, үйрену және шешім қабылдау қабілеттерін имитациялайтын жүйелер мен технологиялардың жиынтығы. ЖИ компьютерлерге адамның ойлау процестерін, есте сақтау қабілетін, мәселе шешу дағдыларын, тіл түсінуін және бейімделуін қамтамасыз етуге бағытталған.</blockquote>
+
+    <h2>Жасанды интеллекттің негізгі түрлері</h2>
+    <ul>
+      <li><strong>Жақсы жасанды интеллект (Narrow AI):</strong> Белгілі бір тапсырмаларды орындауға арналған ЖИ. Мысалы: беттерді тану, тілдерді аудару, интернет іздеу.</li>
+      <li><strong>Жалпы жасанды интеллект (AGI):</strong> Адам сияқты кең ауқымдағы интеллектуалдық тапсырмаларды орындауға қабілетті ЖИ. Бұл түр әлі күнге дейін ғылыми қиял деңгейінде.</li>
+      <li><strong>Жасанды суперинтеллект (ASI):</strong> Адамның интеллектуалдық қабілеттерін асып түсетін ЖИ. Қазіргі уақытта гипотетикалық.</li>
+    </ul>
+
+    <h2>Жасанды интеллекттің даму тарихы</h2>
+    <ul>
+      <li>1956 жылы АҚШ-та өткен Дартмут конференциясында «жасанды интеллект» термині алғаш рет енгізілді</li>
+      <li>1980–1990 жылдары эксперттік жүйелер мен нейрондық желілердің дамуы</li>
+      <li>Қазіргі уақытта машиналық оқыту, терең оқыту (deep learning) сияқты әдістер арқылы кеңінен қолданылады</li>
+    </ul>
+
+    <h2>Жасанды интеллект және шешім қабылдау</h2>
+    <p>ЖИ алгоритмдері үлкен деректерді өңдеу арқылы шешім қабылдауда адамның қателіктерін азайтуға мүмкіндік береді.</p>
+
+    <h3>ЖИ арқылы шешім қабылдаудың артықшылықтары</h3>
+    <ul>
+      <li><strong>Деректерді талдау:</strong> ЖИ жүйелері үлкен деректерді тез өңдеп, жасырын паттерндерді анықтай алады</li>
+      <li><strong>Тиімді шешімдер:</strong> Көптеген параметрлерді ескере отырып, ең тиімді шешімдер қабылдайды</li>
+      <li><strong>Адам қателіктерін азайту:</strong> Субъективті факторларды азайтуға көмектеседі</li>
+      <li><strong>Динамикалық ортада шешім қабылдау:</strong> Нақты уақыт режимінде өзгерістерге бейімделеді</li>
+    </ul>
+
+    <h3>ЖИ-дің қолданылу салалары</h3>
+    <ul>
+      <li><strong>Бизнес:</strong> Қаржылық талдау, нарықтық тенденциялар болжамдары, тұтынушылардың мінез-құлқын болжау</li>
+      <li><strong>Денсаулық сақтау:</strong> Диагноз қоюда, емдеу әдістерін таңдауда көмек</li>
+      <li><strong>Құқық қорғау:</strong> Қылмыс болжау және қауіпсіздікті арттыру жүйелері</li>
+    </ul>
+
+    <h2>ЖИ және жұмыс орындары</h2>
+    <p>Жасанды интеллект жұмыс орындарының құрылымын өзгертуде және жаңа мамандықтарды қалыптастыруда маңызды рөл атқарады.</p>
+
+    <h3>ЖИ-дің жұмыс орындарына әсері</h3>
+    <ul>
+      <li><strong>Автоматтандыру:</strong> Қарапайым, қайталанатын тапсырмаларды орындауға арналған жүйелер дамиды</li>
+      <li><strong>Жаңа жұмыс орындары:</strong> ЖИ мамандары, деректер ғалымдары, алгоритм жасаушылар сияқты жаңа мамандықтар пайда болады</li>
+      <li><strong>Біліктілікті арттыру:</strong> Қызметкерлерден жаңа дағдылар мен білім талап етіледі</li>
+      <li><strong>Жаңа мамандықтар:</strong> Шығармашылық, аналитикалық ойлау және адамдармен қарым-қатынас дағдыларына негізделген мамандықтар сұранысқа ие болады</li>
+    </ul>
+
+    <h2>Робототехника және қызметтер</h2>
+    <blockquote><strong>Робототехника</strong> — физикалық роботтарды жасау, басқару және бағдарламалау саласы. Жасанды интеллект роботтарға өмір сүру ортасында әрекет ету қабілеттерін береді.</blockquote>
+
+    <h3>Робототехниканың қолдану салалары</h3>
+    <ul>
+      <li><strong>Өнеркәсіп:</strong> Өндірістік роботтар, автоматтандырылған қондырғылар</li>
+      <li><strong>Медицина:</strong> Хирургиялық роботтар, пациенттерді бақылау</li>
+      <li><strong>Қызмет көрсету:</strong> Қонақүйлерде, әуежайларда, дүкендерде қызмет</li>
+    </ul>
+
+    <h3>Робототехниканың болашағы</h3>
+    <ul>
+      <li><strong>Адам-робот қарым-қатынасы:</strong> Роботтардың адамдармен бірігіп жұмыс істеуі</li>
+      <li><strong>Әлеуметтік қызметтер:</strong> Қарт адамдарға күтім жасау, тұрмыстық көмек</li>
+      <li><strong>Кәсіби көмекшілер:</strong> Ғарыштық зерттеулерде немесе қауіпті аймақтарда жұмыс</li>
+    </ul>
+
+    <h2>Қорытынды</h2>
+    <p>Жасанды интеллект пен робототехника өзара байланысты және қоғамның әртүрлі салаларында үлкен өзгерістерге алып келеді. ЖИ-дің жұмыс орындарына әсері, әлеуметтік теңдік және этикалық мәселелер де назардан тыс қалмауы керек. ЖИ мен робототехниканың болашағы өте перспективті, бірақ бұл бағытта тұрақты даму мен бақылау қажет.</p>
+  </div>
+</section>
+
+<!-- ── LECTURE 11 ── -->
+<div class="section-divider"></div>
+<section class="lecture-section" id="l11">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div class="section-meta">
+      <div class="section-tag">11 · Дәріс</div>
+      <h1 class="section-title">Қазақстандағы цифрландыру</h1>
+    </div>
+  </div>
+
+  <div class="plan-box">
+    <h3>Дәріс жоспары</h3>
+    <ol class="plan-list">
+      <li>«Цифрландыру» ұғымы</li>
+      <li>Қазақстандағы цифрландыру процесі</li>
+      <li>Қазақстандағы цифрландыру процесінің заманауи үрдістері</li>
+    </ol>
+  </div>
+
+  <div class="prose">
+    <blockquote><strong>Қазақстандағы цифрландыру</strong> — Қазақстан экономикасын дамыту қарқынын жеделдетуге және азаматтардың тұрмыс сапасын жақсартуға арналған үдеріс.</blockquote>
+
+    <h2>Цифрландыру бағыттары</h2>
+    <ul>
+      <li>Ел экономикасының басты салаларында цифрлық технологияларды әзірлеу, енгізу және дамыту</li>
+      <li>Интернет және 4G (болашақта 5G) мобильді байланысына барлық жерден кеңжолақты қолжетімдік ұсынатын инфокоммуникациялық инфрақұрылымды кеңейту</li>
+      <li>Онлайн ұсынылатын мемлекеттік қызметтердің сапасын жақсарту мен санын арттыру (бюрократия мен жемқорлықты төмендетуге мүмкіндік береді)</li>
+      <li>Электронды коммерцияны дамытуға белсенді ықпал ету</li>
+      <li>Халықтың жалпы цифрлық сауаттылығын арттыру</li>
+    </ul>
+
+    <h2>«Цифрлық Қазақстан» мемлекеттік бағдарламасы</h2>
+    <p>2017 жылы бекітілген «Цифрлық Қазақстан» мемлекеттік бағдарламасының <strong>бес негізгі бағыты</strong> бар:</p>
+
+    <h3>1. Экономика салаларын цифрландыру</h3>
+    <p>Озық технологиялар мен мүмкіндіктерді пайдалана отырып, капиталдандырудың өсуі мен еңбек өтімділігін арттыратын ҚР экономикасының әртүрлі салаларын қайта құру.</p>
+
+    <h3>2. Цифрлық мемлекетке өту</h3>
+    <p>Халықпен бизнестің сұранысын алдын ала болжай отырып, қызметтер көрсету үшін мемлекеттің инфрақұрылымын қайта құру.</p>
+
+    <h3>3. Цифрлық Жібек жолын іске асыру</h3>
+    <p>Деректерді беру, сақтау және өңдеудің жоғары жылдамдықтағы және қорғалған инфрақұрылымын бүкіл аумақта дамыту.</p>
+
+    <h3>4. Адами капиталды дамыту</h3>
+    <p>Креативтік қоғам құруды және жаңа нақтылықтар — білімдер экономикасына өтуді қамтитын түрлендірулер.</p>
+
+    <h3>5. Инновациялық экожүйені құру</h3>
+    <p>Бизнес, ғылым саласы және мемлекет арасында берік байланысы бар технологиялық кәсіпкерлікті дамыту, инновацияларды енгізу үшін жағдай жасау.</p>
+
+    <h2>Заманауи үрдістер</h2>
+
+    <h3>Big Data (Үлкен деректер)</h3>
+    <p><strong>Bigdata</strong> — деректер қорымен жұмыс істеу үшін дәстүрлі тәсілде жиі пайдаланылмайтын үлкен көлемді ақпаратты сақтау, ұйымдастыру және зерттеу әдістері. Бұл қызмет көрсету деңгейін жақсартуға, шығындарды оңтайландыруға, өнім сапасын арттыруға, сатуды ұлғайтуға әкеледі.</p>
+
+    <div class="info-card">
+      <strong>Қорытынды мақсат:</strong> Қазақстанды цифрландырудың түпкі мақсаты — ортамерзімді дамуда цифрлық технологияларды пайдалану есебінен республика экономикасының даму қарқынын жеделдету және халықтың өмір сүру сапасын жақсарту, сондай-ақ болашақтың цифрлық экономикасын құруды қамтамасыз ету.
+    </div>
+  </div>
+
+  <div class="questions">
+    <h3>Бақылау жұмысы</h3>
+    <ol>
+      <li>Цифрландыру процесі адам өміріне қандай өзгерістер алып келеді?</li>
+      <li>Қазақстандағы цифрландыру бағыттары қандай?</li>
+      <li>Қазақстандағы цифрландыру бағыттары толық жүзеге асырылу үшін қандай негізгі міндеттерді атқару керек?</li>
+      <li>Қазақстанда цифрландыру процесінің ағымдағы заманауи үрдістері қандай?</li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- ── ZERTH SECTION ── -->
+<div class="section-divider"></div>
+<section class="tabs-section" id="zerth">
+  <div class="section-big-title">Зертханалық жұмыстар</div>
+  <div class="section-big-subtitle">Барлығы 11 зертханалық тапсырма · Ашу үшін батырманы басыңыз</div>
+  <div class="work-grid">
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №1</div>
+      <div class="work-card-title">mycloud.kz және oblako.kz — Венн диаграммасы</div>
+      <div class="work-card-desc">Екі бұлттық сервистің мүмкіндіктерін салыстырып, Венн диаграммасы арқылы ұқсастықтары мен айырмашылықтарын анықтау.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">Веб-браузер · Canva/Word</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',1)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №2</div>
+      <div class="work-card-title">Damumed бұлттық ресурсын жүктеу</div>
+      <div class="work-card-desc">Damumed медициналық қосымшасын смартфонға орнатып, оның функционалдық мүмкіндіктерін зерттеу.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">iOS / Android</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',2)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №3</div>
+      <div class="work-card-title">Google Drive мен OneDrive салыстыру</div>
+      <div class="work-card-desc">Google Drive және Microsoft OneDrive сервистерін Венн диаграммасы арқылы салыстыру, тиімдісін дәлелдеу.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">Canva / Word</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',3)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №4</div>
+      <div class="work-card-title">Google Docs, Sheets, Slides, Forms</div>
+      <div class="work-card-desc">Google құралдарында күнтізбе, диаграмма, презентация және тест жасау дағдыларын меңгеру.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">Google Workspace</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',4)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №5</div>
+      <div class="work-card-title">MIT App Inventor — қосымша логикасы</div>
+      <div class="work-card-desc">Blocks редакторында Button, Label, TextBox арқылы мобильді қосымша логикасын жасап, APK форматында жүктеу.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">MIT App Inventor</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',5)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №6</div>
+      <div class="work-card-title">Мобильді қосымшаның QR-кодын құру</div>
+      <div class="work-card-desc">Play Store/App Store қосымшасының сілтемесін QR-код генераторы арқылы кодқа айналдырып, таратуды үйрену.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">QR генератор</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',6)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №7</div>
+      <div class="work-card-title">Excel/Google Sheets — калькулятор жасау</div>
+      <div class="work-card-desc">Электрондық кестеде формулаларды қолданып (+, -, *, /) және IF операторы арқылы интерактивті калькулятор жасау.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">MS Excel / Google Sheets</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',7)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №8</div>
+      <div class="work-card-title">Смарт температура сенсорын зерттеу</div>
+      <div class="work-card-desc">Xiaomi Mi сенсоры арқылы температура мен ылғалдықты нақты уақытта бақылап, автоматты хабарлама орнату.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">Mi Home / смарт сенсор</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',8)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №9</div>
+      <div class="work-card-title">Чат-боттың жұмысын бағалау</div>
+      <div class="work-card-desc">Дайын чат-боттың жауаптарын сценарийлер бойынша тексеріп, қателерді тауып, жақсарту жолдарын ұсыну.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">Dialogflow / BotPress</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',9)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №10</div>
+      <div class="work-card-title">«Цифрлық Қазақстан» — Piktochart постер</div>
+      <div class="work-card-desc">«Цифрлық Қазақстан» бағдарламасы туралы Piktochart сервисінде инфографика жасап, сынып алдында таныстыру.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">Piktochart</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',10)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge green">Зертхана №11</div>
+      <div class="work-card-title">ЭЦҚ алу — eGov порталы</div>
+      <div class="work-card-desc">EGov порталы арқылы электронды цифрлық қолтаңба (ЭЦҚ) алу қадамдарын зерттеп, процесті меңгеру.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">egov.kz</span>
+        <button class="btn-open green-btn" onclick="openModal('zerth',11)">Ашу →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PRAKT SECTION ── -->
+<div class="section-divider"></div>
+<section class="tabs-section" id="prakt">
+  <div class="section-big-title">Практикалық жұмыстар</div>
+  <div class="section-big-subtitle">Барлығы 11 практикалық тапсырма · Ашу үшін батырманы басыңыз</div>
+  <div class="work-grid">
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №1</div>
+      <div class="work-card-title">mycloud.kz және oblako.kz тіркелу</div>
+      <div class="work-card-desc">Екі қазақстандық бұлттық сервисте тіркеліп, файлдарды жүктеп, қалталарды ұйымдастыру және бөлісу мүмкіндіктерін меңгеру.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">mycloud.kz · oblako.kz</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',1)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №2</div>
+      <div class="work-card-title">SmartCloud VDS сервері</div>
+      <div class="work-card-desc">SmartCloud сервисіне тіркеліп, виртуалды жеке сервер (VDS) құру және оны SSH арқылы басқаруды үйрену.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">kazteleport.kz</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',2)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №3</div>
+      <div class="work-card-title">Google Диск негіздері</div>
+      <div class="work-card-desc">Google Drive-қа кіріп, файл жүктеу, қалта жасау, Google Docs құру, бөлісу және офлайн режимді іске қосу.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">drive.google.com</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',3)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №4</div>
+      <div class="work-card-title">Google Диск — кеңейтілген жұмыс</div>
+      <div class="work-card-desc">Файлдарды жылжыту, атын өзгерту, бөлісу параметрлерін орнату, нұсқалар тарихын қарау және синхрондауды меңгеру.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">drive.google.com</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',4)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №5</div>
+      <div class="work-card-title">MIT App Inventor — сәлемдесу қосымшасы</div>
+      <div class="work-card-desc">MIT App Inventor-да Label, Button, TextBox, Image компоненттерімен сәлемдесу қосымшасын визуалды жасау.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">appinventor.mit.edu</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',5)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №6</div>
+      <div class="work-card-title">Мобильді қосымшаны жүктеу және орнату</div>
+      <div class="work-card-desc">Android/iOS дүкенінен қосымшаны табу, орнату, рұқсаттарды орнату және негізгі функцияларды тестілеу.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">Google Play / App Store</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',6)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №7</div>
+      <div class="work-card-title">Шартты цикл мен санауышы бар цикл</div>
+      <div class="work-card-desc">while/do-while және for циклдерінің айырмашылығын тәжірибе арқылы түсіну: 1-10 қосынды, теріс санға дейін жинақтау.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">MIT App Inventor / код</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',7)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №8</div>
+      <div class="work-card-title">Смарт үй — жарықтандыру жүйесі</div>
+      <div class="work-card-desc">Xiaomi/Philips смарт шамын қосымша арқылы басқарып, автоматты қосылу/өшірілу кестесін орнату.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">Google Home / Mi Home</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',8)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №9</div>
+      <div class="work-card-title">Чат-бот құру</div>
+      <div class="work-card-desc">Dialogflow/BotPress платформасында мақсатты анықтап, сұрақ-жауап базасын жасап, чат-ботты іске қосу және тексеру.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">Dialogflow / BotPress</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',9)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №10</div>
+      <div class="work-card-title">Canva постері — цифрландыру бағыттары</div>
+      <div class="work-card-desc">Қазақстандағы цифрландырудың 5 бағытын зерттеп, Canva сервисінде көрнекі постер жасап, сынып алдында таныстыру.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">canva.com</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',10)">Ашу →</button>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-badge orange">Практика №11</div>
+      <div class="work-card-title">Сертификаттарды алу тәртібі</div>
+      <div class="work-card-desc">SSL, ЭЦҚ сертификаттарының түрлерін зерттеп, eGov арқылы цифрлық сертификат алу қадамдарын меңгеру.</div>
+      <div class="work-card-footer">
+        <span class="work-card-meta">egov.kz</span>
+        <button class="btn-open orange-btn" onclick="openModal('prakt',11)">Ашу →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TESTS SECTION ── -->
+<div class="section-divider"></div>
+<section class="tabs-section" id="tests">
+  <div class="section-big-title">Тесттер</div>
+  <div class="section-big-subtitle">Әр дәріс бойынша Иә / Жоқ тесті · Жауап берген соң өзгерту мүмкін емес</div>
+  <div class="work-grid">
+
+    <div class="test-card">
+      <div class="work-card-badge orange">01 · Дәріс</div>
+      <div class="test-card-title">Бұлттық технологиялар</div>
+      <div class="test-card-info">7 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(1)">Тестті бастау →</button>
+    </div>
+
+    <div class="test-card">
+      <div class="work-card-badge orange">02 · Дәріс</div>
+      <div class="test-card-title">Бұлттық технологияларды қолдану салалары</div>
+      <div class="test-card-info">6 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(2)">Тестті бастау →</button>
+    </div>
+
+    <div class="test-card">
+      <div class="work-card-badge orange">03 · Дәріс</div>
+      <div class="test-card-title">Бұлттық деректер қоймасы</div>
+      <div class="test-card-info">6 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(3)">Тестті бастау →</button>
+    </div>
+
+    <div class="test-card">
+      <div class="work-card-badge orange">04 · Дәріс</div>
+      <div class="test-card-title">Бұлттық технологиялар ортасында жұмыс</div>
+      <div class="test-card-info">6 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(4)">Тестті бастау →</button>
+    </div>
+
+    <div class="test-card">
+      <div class="work-card-badge orange">05 · Дәріс</div>
+      <div class="test-card-title">Мобильді қосымшаларды құру. Интерфейс</div>
+      <div class="test-card-info">6 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(5)">Тестті бастау →</button>
+    </div>
+
+    <div class="test-card">
+      <div class="work-card-badge orange">06 · Дәріс</div>
+      <div class="test-card-title">Мобильді қосымшаны жүктеу және орнату</div>
+      <div class="test-card-info">6 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(6)">Тестті бастау →</button>
+    </div>
+
+    <div class="test-card">
+      <div class="work-card-badge orange">07 · Дәріс</div>
+      <div class="test-card-title">Блоктар мен циклдер</div>
+      <div class="test-card-info">6 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(7)">Тестті бастау →</button>
+    </div>
+
+    <div class="test-card">
+      <div class="work-card-badge orange">08 · Дәріс</div>
+      <div class="test-card-title">Smart технологиялар</div>
+      <div class="test-card-info">6 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(8)">Тестті бастау →</button>
+    </div>
+
+    <div class="test-card">
+      <div class="work-card-badge orange">09 · Дәріс</div>
+      <div class="test-card-title">Интеллект түрлері</div>
+      <div class="test-card-info">6 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(9)">Тестті бастау →</button>
+    </div>
+
+    <div class="test-card">
+      <div class="work-card-badge orange">10 · Дәріс</div>
+      <div class="test-card-title">Жасанды интеллект</div>
+      <div class="test-card-info">6 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(10)">Тестті бастау →</button>
+    </div>
+
+    <div class="test-card">
+      <div class="work-card-badge orange">11 · Дәріс</div>
+      <div class="test-card-title">Қазақстандағы цифрландыру</div>
+      <div class="test-card-info">6 сұрақ · Иә/Жоқ формат</div>
+      <button class="btn-open orange-btn" style="width:100%;justify-content:center;margin-top:.25rem" onclick="openTest(11)">Тестті бастау →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="text-align:center; padding:4rem 2rem 3rem; color:#555566; font-size:13px; border-top:1px solid rgba(255,255,255,.05); margin-top:4rem;">
+  Сандық Технологиялар · 11 Дәріс · Қазақ тілінде
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Progress bar
+  const progress = document.getElementById('progress');
+  const scrollTop = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    progress.style.width = pct + '%';
+    scrollTop.classList.toggle('visible', window.scrollY > 400);
+    updateNav();
+  });
+
+  // Intersection observer for fade-in
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.lecture-section').forEach(s => io.observe(s));
+
+  // Active nav
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('#nav-pills a');
+  function updateNav() {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      const href = a.getAttribute('href').slice(1);
+      a.classList.toggle('active', href === current);
+    });
+  }
+</script>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div class="modal-badge" id="modalBadge"></div>
+        <div class="modal-title" id="modalTitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ─── DATA: ZERTH ───────────────────────────────────────────────
+const ZERTH = {
+  1: {
+    badge: 'Зертханалық жұмыс №1',
+    title: 'mycloud.kz және oblako.kz — Венн диаграммасы арқылы салыстыру',
+    goal: 'Екі бұлттық сервистің функционалдық мүмкіндіктерін талдап, ұқсастықтары мен айырмашылықтарын Венн диаграммасы арқылы анықтау.',
+    tools: 'Веб-браузер · Canva / Google Суреттері / Microsoft Word',
+    steps: [
+      '<strong>mycloud.kz туралы ақпарат жинау:</strong> Сайтқа кіріп, VDS, бұлттық сақтау, резервтік көшіру, деректер қауіпсіздігі қызметтерін зерттеңіз. Тарифтік жоспарлар мен ОЖ-ге назар аударыңыз.',
+      '<strong>oblako.kz туралы ақпарат жинау:</strong> Сайтқа кіріп, IaaS, S3, VDS, SSL, DNS хостинг, DBaaS, Kubernetes қызметтерін зерттеңіз. Виртуализация технологиялары мен деректер орталықтарына назар аударыңыз.',
+      '<strong>Венн диаграммасын жасау:</strong> Екі қиылысатын шеңбер сызыңыз. Сол шеңберге — mycloud.kz бірегей ерекшеліктерін, оң шеңберге — oblako.kz ерекшеліктерін, ортасына — ортақ қасиеттерін жазыңыз.',
+      '<strong>Талдау:</strong> Дайын диаграмманы сыныпта немесе топта талқылаңыз. Қай сервис қандай міндеттерге тиімді екенін дәлелдеңіз.'
+    ]
+  },
+  2: {
+    badge: 'Зертханалық жұмыс №2',
+    title: 'Damumed бұлттық ресурсын жүктеу және зерттеу',
+    goal: 'Damumed медициналық қосымшасын орнатып, оның функционалдық мүмкіндіктерін зерттеу.',
+    tools: 'iOS немесе Android смартфон / планшет · App Store немесе Google Play',
+    steps: [
+      '<strong>Қосымшаны жүктеу:</strong> Құрылғыңыздың қолданбалар дүкеніне өтіп, іздеу жолағына «Damumed» деп енгізіңіз. Ресми қосымшаны тауып, «Жүктеу / Орнату» батырмасын басыңыз.',
+      '<strong>Орнату және іске қосу:</strong> Орнату аяқталғаннан кейін қосымшаны ашыңыз. Хабарламаларға және геолокацияға қолжетімділік рұқсаттарын беріңіз.',
+      '<strong>Тіркелу немесе кіру:</strong> Жаңа аккаунт жасаңыз немесе бар мәліметтеріңізбен жүйеге кіріңіз.',
+      '<strong>Мүмкіндіктерді зерттеу:</strong> Жеке кабинетіңізді қараңыз. Дәрігерге жазылу, медициналық жазбаларды қарау, рецепттерді тексеру функцияларын қолданып көріңіз.',
+      '<strong>Күтілетін нәтиже:</strong> Damumed қосымшасын сәтті орнату және негізгі функцияларды пайдалану дағдыларын меңгеру.'
+    ]
+  },
+  3: {
+    badge: 'Зертханалық жұмыс №3',
+    title: 'Google Drive мен OneDrive — Венн диаграммасы арқылы салыстыру',
+    goal: 'Google Drive және Microsoft OneDrive бұлттық сервистерін Венн диаграммасы арқылы салыстырып, қайсысы тиімді екенін дәлелдеу.',
+    tools: 'Веб-браузер · Canva / Microsoft Word',
+    steps: [
+      '<strong>Ақпарат жинау:</strong> Google Drive және Microsoft OneDrive-тің негізгі мүмкіндіктерін зерттеңіз. Тегін сақтау көлемін (15ГБ / 5ГБ), бағасын, қауіпсіздігін, қолжетімділігін салыстырыңыз.',
+      '<strong>Венн диаграммасын дайындау:</strong> Бір шеңберге Google Drive, екіншісіне OneDrive ерекшеліктерін жазыңыз. Ортақ қасиеттерін қиылысқан жерге орналастырыңыз.',
+      '<strong>Талдау және ұсыну:</strong> Жасаған диаграммаңызды сыныпта немесе топта талқылаңыз. Google Drive немесе OneDrive қайсысы тиімді екенін нақты дәлелдеңіз.',
+      '<strong>Бағалау критерийлері:</strong> ✅ Google Диск сервисін дұрыс қолдану · ✅ Файлдарды жүктеу, құру және бөлісу · ✅ Венн диаграммасының дұрыстығы · ✅ Нақты салыстыру мен тұжырым'
+    ]
+  },
+  4: {
+    badge: 'Зертханалық жұмыс №4',
+    title: 'Google Docs, Sheets, Slides және Forms арқылы жұмыс',
+    goal: 'Google Docs, Sheets, Slides және Forms құралдарын қолданып, құжат, диаграмма, презентация және тест жасау дағдыларын меңгеру.',
+    tools: 'Google Workspace аккаунты · Веб-браузер',
+    steps: [
+      '<strong>Google Docs — Күнтізбе:</strong> docs.google.com сайтына кіріп, 4 баған × 7 жолдан тұратын кесте жасаңыз. Айлар, күндер, оқиғаларды енгізіп, «Бөлісу» арқылы жалпыға қолжетімді етіңіз.',
+      '<strong>Google Sheets — Диаграмма:</strong> sheets.google.com-да студенттер бағаларын немесе сатылым деректерін енгізіп кесте жасаңыз. «Кірістіру → Диаграмма» арқылы бағаналы/сызықтық диаграмма жасаңыз.',
+      '<strong>Google Slides — Презентация:</strong> slides.google.com-да 5-6 слайдтан тұратын «Жаңа технологиялар» тақырыбындағы презентация жасаңыз. Суреттер, диаграммалар қосып, «Бөлісу» арқылы ортақ пайдаланыңыз.',
+      '<strong>Google Forms — Тест:</strong> forms.google.com-да кемінде 5 сұрақтан тұратын тест немесе сауалнама жасаңыз. «Жауаптар» бөліміне өтіп, нәтижелерді қараңыз.'
+    ]
+  },
+  5: {
+    badge: 'Зертханалық жұмыс №5',
+    title: 'MIT App Inventor — қосымша логикасын Blocks редакторында жасау',
+    goal: 'MIT App Inventor Blocks редакторында Button, Label, TextBox блоктарын біріктіріп, мобильді қосымша логикасын жазу және APK форматында жүктеу.',
+    tools: 'appinventor.mit.edu · Android смартфон (MIT AI2 Companion)',
+    steps: [
+      '<strong>Blocks редакторына өту:</strong> Жасалған жобада «Blocks» бөліміне өтіңіз. Button1 басылған кезде Label1 мәтіні өзгеруі, TextBox-қа енгізілген мәтін Label1-де көрсетілуі тиіс.',
+      '<strong>Блоктарды біріктіру:</strong> «Button1.Click» оқиға блогын орналастырыңыз. «Set Label1.Text to» блогын қосыңыз. «TextBox1.Text» мәнін Label1-ге жалғаңыз.',
+      '<strong>Қосымшаны сынау:</strong> MIT AI2 Companion орнатылған смартфонда QR кодын сканерлеп, қосымшаны нақты уақытта тексеріңіз.',
+      '<strong>APK жүктеу:</strong> «Build → App (.apk файлын компьютерге сақтау)» таңдап, APK файлды жүктеп, смартфонға орнатыңыз.',
+      '<strong>Кеңейту (қосымша):</strong> Multimedia (дыбыс, анимация), Sensors (GPS, камера) немесе Firebase/TinyDB деректер сақтауды қосыңыз.'
+    ]
+  },
+  6: {
+    badge: 'Зертханалық жұмыс №6',
+    title: 'Мобильді қосымшаның QR-кодын құру',
+    goal: 'Play Store немесе App Store қосымшасының сілтемесін QR-код генераторы арқылы QR-кодқа айналдырып, таратуды үйрену.',
+    tools: 'qr-code-generator.com / goqr.me · Смартфон',
+    steps: [
+      '<strong>Қосымша сілтемесін алу:</strong> Google Play немесе App Store-дан жүктегіңіз келетін қосымшаның бетіне кіріп, URL мекенжайын көшіріңіз.',
+      '<strong>QR генераторын пайдалану:</strong> qr-code-generator.com немесе goqr.me сайтына өтіңіз. Көшірілген сілтемені алаңға қойып, «Generate / Құру» батырмасын басыңыз.',
+      '<strong>QR-кодты сақтау:</strong> Жасалған QR-кодты компьютерге немесе телефонға сақтаңыз. Қажет болса, басып шығарыңыз.',
+      '<strong>Сканерлеп тексеру:</strong> Смартфонмен QR-кодты сканерлеп, қосымша дұрыс жүктелетінін тексеріңіз.',
+      '<strong>Тарату:</strong> QR-кодты топтастарыңызға жіберіп, олардан да жүктеп көруді сұраңыз.'
+    ]
+  },
+  7: {
+    badge: 'Зертханалық жұмыс №7',
+    title: 'Excel / Google Sheets — калькулятор жасау',
+    goal: 'Электрондық кестеде формулаларды (+, -, *, /) және IF операторын қолданып интерактивті калькулятор жасау.',
+    tools: 'MS Excel немесе Google Sheets',
+    steps: [
+      '<strong>Интерфейс жасау:</strong> A1 = «Бірінші сан», B1 = «Екінші сан», C1 = «Нәтиже» деп жазыңыз. A2 және B2-ге сандар енгізіңіз (мысалы, 5 және 3).',
+      '<strong>Формулалар енгізу:</strong> C2-ге =A2+B2 (қосу), D2-ге =A2-B2 (азайту), E2-ге =A2*B2 (көбейту), F2-ге =A2/B2 (бөлу) формулаларын жазыңыз.',
+      '<strong>Операция таңдау мәзірі (Excel):</strong> D1-ге «Операция» жазыңыз. D2-ге + белгісін енгізіңіз. C2-ге: =IF(D2="+",A2+B2,IF(D2="-",A2-B2,IF(D2="*",A2*B2,IF(D2="/",IF(B2<>0,A2/B2,"Қате"),"Қате")))) формуласын жазыңыз.',
+      '<strong>Тексеру:</strong> A2 және B2 мәндерін өзгертіп, нәтижелердің автоматты жаңаратынын тексеріңіз.',
+      '<strong>Қосымша тапсырма:</strong> Пайыз: =A2*B2/100 · Орташа: =(A2+B2)/2 · Максимум: =MAX(A2,B2) · Минимум: =MIN(A2,B2)'
+    ]
+  },
+  8: {
+    badge: 'Зертханалық жұмыс №8',
+    title: 'Смарт температура мен ылғалдықты бақылау жүйесі',
+    goal: 'Смарт сенсорлар арқылы температура мен ылғалдықты бақылау жүйесінің жұмыс принципін зерттеу.',
+    tools: 'Xiaomi Mi Temperature & Humidity Sensor · Смартфон · Mi Home қосымшасы',
+    steps: [
+      '<strong>Сенсорды іске қосу:</strong> Температура мен ылғалдықты өлшеуге арналған смарт сенсорды іске қосыңыз.',
+      '<strong>Қосымшамен байланыстыру:</strong> Mi Home немесе ұқсас қосымша арқылы сенсорды смартфонға қосып, нақты уақыттағы деректерді бақылаңыз.',
+      '<strong>Автоматты басқару орнату:</strong> Температура белгілі бір шегінен асқанда ескерту алу немесе кондиционерді автоматты қосу параметрін орнатыңыз.',
+      '<strong>Деректерді талдау:</strong> Сенсор жинаған деректерді қараңыз. Температура мен ылғалдықтың өзгеру динамикасын бақылаңыз.',
+      '<strong>Қорытынды:</strong> Смарт сенсорлардың тұрмыстық ыңғайлылық пен энергия үнемдеудегі рөлін талқылаңыз.'
+    ]
+  },
+  9: {
+    badge: 'Зертханалық жұмыс №9',
+    title: 'Чат-боттың жұмысын бағалау және жақсарту',
+    goal: 'Чат-боттың жауаптарын сценарийлер бойынша тексеріп, қателерді тауып, жақсарту жолдарын ұсыну.',
+    tools: 'Dialogflow / BotPress / Microsoft Bot Framework',
+    steps: [
+      '<strong>Тексеру сценарийлерін дайындау:</strong> Нақты сценарийлер жасаңыз: тұтынушы сұрағы, түсініксіз сұрақ, жиі қойылатын сұрақ.',
+      '<strong>Жауаптарды бағалау:</strong> Чат-ботқа сценарийлер бойынша сұрақтар қойып, жауаптардың дұрыстығын, түсініктілігін, қолжетімділігін бағалаңыз.',
+      '<strong>Қателерді табу:</strong> Дұрыс жауап бермеген жағдайларды белгілеп, сұрақ-жауап базасын немесе логиканы өзгертіңіз.',
+      '<strong>Нәтижелерді талдау:</strong> Боттың қай сұрақтарға жақсы жауап бергенін, қайда қиындық туындағанын жазыңыз.',
+      '<strong>Мүмкіндіктерді кеңейту:</strong> Нақты уақыттағы деректерді алу, пайдаланушыларға ұсыныстар беру сияқты қосымша функционалдар қосыңыз.'
+    ]
+  },
+  10: {
+    badge: 'Зертханалық жұмыс №10',
+    title: '«Цифрлық Қазақстан» — Piktochart сервисінде инфографика',
+    goal: '«Цифрлық Қазақстан» бағдарламасы туралы Piktochart сервисінде инфографика жасап, сынып алдында таныстыру.',
+    tools: 'piktochart.com · Веб-браузер',
+    steps: [
+      '<strong>Зерттеу:</strong> «Цифрлық Қазақстан» бағдарламасының мақсаттарын, 5 негізгі жобасын, жетістіктерін зерттеңіз.',
+      '<strong>Piktochart-қа кіру:</strong> piktochart.com-ға тіркеліп, инфографика шаблонын таңдаңыз.',
+      '<strong>Мазмұн қосу:</strong> Бағдарламаның негізгі аспектілерін (мақсаттар, жобалар, жетістіктер) постерге енгізіңіз. Диаграммалар, графиктер, иконалар қолданыңыз.',
+      '<strong>Дизайн:</strong> Логикалық құрылымда орналастырып, түстер мен қаріптерді таңдап, оқуға ыңғайлы етіңіз.',
+      '<strong>Таныстыру:</strong> Постерді топ алдында таныстырып, жасалған жұмысты түсіндіріп, пікірлер алыңыз.'
+    ]
+  },
+  11: {
+    badge: 'Зертханалық жұмыс №11',
+    title: 'ЭЦҚ алу — eGov порталы арқылы',
+    goal: 'EGov порталы арқылы электронды цифрлық қолтаңба (ЭЦҚ) кілттерін алу процесін толық меңгеру.',
+    tools: 'egov.kz · Компьютер · Жеке куәлік (ЖСН)',
+    steps: [
+      '<strong>Құралдарды дайындау:</strong> Компьютер немесе смартфон, арнайы бағдарламалар, жеке куәлік (ЖСН және паспорт мәліметтері) дайындаңыз.',
+      '<strong>EGov порталына кіру:</strong> egov.kz сайтына кіріп, «Кіру / Авторизация» таңдаңыз. Тіркелмеген болсаңыз, «Тіркелу» батырмасы арқылы жеке деректерді толтырыңыз.',
+      '<strong>ЭЦҚ қызметін іздеу:</strong> Порталға кіруден кейін «ЭЦҚ алу» қызметін іздеп, таңдаңыз.',
+      '<strong>Деректерді енгізу:</strong> ЖСН, жеке куәлік мәліметтерін толтырыңыз. Банк арқылы немесе Ұлттық куәландыру орталығы арқылы сәйкестендіруді орындаңыз.',
+      '<strong>Кілтті алу және сақтау:</strong> Өтінішті жіберіп, ЭЦҚ кілтін USB токен немесе компьютерлік файлға сақтаңыз. Кілттің қауіпсіздігін қамтамасыз ету үшін құпия сөз орнатыңыз.'
+    ]
+  }
+};
+
+// ─── DATA: PRAKT ───────────────────────────────────────────────
+const PRAKT = {
+  1: {
+    badge: 'Практикалық жұмыс №1',
+    title: 'mycloud.kz және oblako.kz бұлттық сервистерін пайдалану',
+    goal: 'mycloud.kz және oblako.kz сервистерінің функционалдық мүмкіндіктерімен танысып, файлдарды жүктеу және бөлісуді меңгеру.',
+    tools: 'Интернетке қосылған компьютер · Веб-браузер',
+    steps: [
+      '<strong>mycloud.kz-ге тіркелу:</strong> mycloud.kz сайтына өтіп, «Тіркелу» батырмасын басыңыз. Электрондық пошта, құпиясөз және басқа деректерді толтырып тіркеуді аяқтаңыз.',
+      '<strong>oblako.kz-ге тіркелу:</strong> oblako.kz сайтына өтіп, «Тіркелу» батырмасын басыңыз. Қажетті мәліметтерді толтырып тіркеуді аяқтаңыз.',
+      '<strong>Файлдарды жүктеу:</strong> Екі сервиске де аккаунтыңызбен кіріп, «Файл жүктеу» опциясы арқылы бірнеше файл жүктеңіз.',
+      '<strong>Файлдарды басқару:</strong> Қалталар жасап, файлдарды ұйымдастырыңыз. Басқа пайдаланушымен файлды бөлісу функциясын қолданып көріңіз.',
+      '<strong>Күтілетін нәтиже:</strong> Екі сервисте тіркелу · Файлдарды жүктеу · Бөлісу мүмкіндіктерін түсіну'
+    ]
+  },
+  2: {
+    badge: 'Практикалық жұмыс №2',
+    title: 'SmartCloud бұлттық сервисімен жұмыс жасау',
+    goal: 'SmartCloud сервисінің мүмкіндіктерімен танысып, виртуалды жеке сервер (VDS) құру және оны басқаруды үйрену.',
+    tools: 'Интернетке қосылған компьютер · Веб-браузер',
+    steps: [
+      '<strong>SmartCloud-қа тіркелу:</strong> kazteleport.kz/kz/services/smart-cloud/ сайтына өтіп, «Тіркелу» батырмасын басып, деректерді толтырыңыз.',
+      '<strong>Жеке кабинетке кіру:</strong> Тіркелген аккаунтыңызбен жүйеге кіріп, интерфейспен танысыңыз.',
+      '<strong>VDS құру:</strong> «Виртуалды серверлер» бөлімін таңдап, «Жаңа сервер құру» батырмасын басыңыз. ОЖ, процессор саны, жедел жады параметрлерін таңдаңыз.',
+      '<strong>Серверді басқару:</strong> Құрылған серверге SSH арқылы қосылыңыз. Негізгі командаларды орындап көріңіз (файлдарды қарау, бағдарламаларды орнату).',
+      '<strong>Күтілетін нәтиже:</strong> SmartCloud аккаунты · VDS сервері · Серверді басқару дағдылары'
+    ]
+  },
+  3: {
+    badge: 'Практикалық жұмыс №3',
+    title: '«Google Диск» бұлттық сервисін қолдану',
+    goal: 'Google Drive қызметімен танысып, файлдарды жүктеу, бөлісу және Google Docs жасауды меңгеру.',
+    tools: 'Google аккаунт · drive.google.com',
+    steps: [
+      '<strong>Google Дискке кіру:</strong> drive.google.com сілтемесіне өтіп, Google аккаунтыңызбен кіріңіз.',
+      '<strong>Файл жүктеу және ұйымдастыру:</strong> «Жаңа → Қалта» жасаңыз. «Жаңа → Файлды жүктеу» арқылы 2-3 файл жүктеп, жаңа қалтаға орналастырыңыз.',
+      '<strong>Құжат жасау:</strong> «Жаңа → Google Құжаттар» ашып, мәтін жазыңыз. Автоматты сақталуды тексеріңіз.',
+      '<strong>Файлмен бөлісу:</strong> «Бөлісу» батырмасын басып, Gmail мекенжайын енгізіп, Оқу/Өңдеу рұқсаттарын таңдап, «Жіберу» басыңыз.',
+      '<strong>Қосымша мүмкіндіктер:</strong> «Файл → Нұсқаларды басқару» арқылы нұсқалар тарихын қараңыз. Google Drive баптауларында офлайн режимді қосыңыз.'
+    ]
+  },
+  4: {
+    badge: 'Практикалық жұмыс №4',
+    title: 'Google Диск — кеңейтілген жұмыс',
+    goal: 'Google Drive арқылы файлдарды жылжыту, атын өзгерту, бөлісу параметрлерін орнату және синхрондауды меңгеру.',
+    tools: 'Google аккаунт · drive.google.com',
+    steps: [
+      '<strong>Интерфейспен танысу:</strong> Жоғарғы мәзір, сол жақ панель («Менің Дискім», «Қоржын», «Жақында»), файлдар мен каталогтарды зерттеңіз.',
+      '<strong>Каталог жасау:</strong> «Жаңа» батырмасын басып, «Қапшық» таңдап, «Практикалық жұмыс» деп атаңыз.',
+      '<strong>Файлдарды жүктеп салу:</strong> «Жаңа → Файлды жүктеу» арқылы бірнеше файл жүктеп, «Практикалық жұмыс» қалтасына жылжытыңыз.',
+      '<strong>Атын өзгерту және жылжыту:</strong> Файлдың үстінен оң жақ батырманы басып, «Атты өзгерту» немесе «Жылжыту» таңдаңыз.',
+      '<strong>Файлдарды бөлісу:</strong> Файлды таңдап, оң жақ батырмамен «Бөлісу» таңдаңыз. Email арқылы шақыру немесе сілтеме беру параметрлерін орнатыңыз.'
+    ]
+  },
+  5: {
+    badge: 'Практикалық жұмыс №5',
+    title: 'MIT App Inventor — сәлемдесу қосымшасы жасау',
+    goal: 'MIT App Inventor бұлттық ортасында Label, Button, TextBox, Image компоненттерімен сәлемдесу қосымшасын визуалды жасау.',
+    tools: 'appinventor.mit.edu · Google аккаунт',
+    steps: [
+      '<strong>Тіркелу және жоба жасау:</strong> appinventor.mit.edu сайтына Google аккаунтыңызбен кіріп, «Create New Project» батырмасын басып, жоба атын енгізіңіз.',
+      '<strong>Интерфейс жасау (Designer):</strong> Label (мәтін), Button (батырма), TextBox (енгізу алаңы), Image (сурет) компоненттерін палитрадан экранға сүйреп орналастырыңыз.',
+      '<strong>Логика жасау (Blocks):</strong> Button.Click оқиғасына «Set Label.Text to» + «join» + «Сәлем, » + TextBox.Text блоктарын біріктіріңіз.',
+      '<strong>Тестілеу:</strong> MIT AI2 Companion орнатылған смартфонда немесе Connect → Emulator арқылы тексеріңіз.',
+      '<strong>Күтілетін нәтиже:</strong> Пайдаланушы атын енгізіп батырманы бастырғанда «Сәлем, [Аты]!» деген мәтін пайда болуы керек.'
+    ]
+  },
+  6: {
+    badge: 'Практикалық жұмыс №6',
+    title: 'Мобильді қосымшаны жүктеу және орнату',
+    goal: 'Android немесе iOS дүкенінен қосымша тауып, орнатып, негізгі функцияларын тестілеу.',
+    tools: 'Android / iOS смартфон · Google Play / App Store',
+    steps: [
+      '<strong>Дүкенді ашу:</strong> Google Play Store (Android) немесе App Store (iOS) дүкенін ашыңыз.',
+      '<strong>Қосымшаны іздеу:</strong> Іздеу жолағына қосымша атын енгізіп, нәтижелерден дұрыс қосымшаны таңдаңыз.',
+      '<strong>Орнату:</strong> «Орнату / Get» батырмасын басыңыз. Қажет болса, рұқсаттарды беріп, пайдаланушы келісімін қабылдаңыз.',
+      '<strong>Тестілеу:</strong> Орнату аяқталғаннан кейін қосымшаны ашып, тіркелу/логин жасаңыз. Негізгі мәзірлерді, функционалдарды тексеріңіз.',
+      '<strong>Мәселелерді шешу:</strong> Дұрыс жұмыс істемесе — қосымшаны қайта жүктеңіз немесе құрылғының бағдарламалық жасақтамасын жаңартыңыз.'
+    ]
+  },
+  7: {
+    badge: 'Практикалық жұмыс №7',
+    title: 'Шартты цикл мен санауышы бар циклдердің айырмашылығы',
+    goal: 'while/do-while (шартты) және for (санауышы бар) циклдерінің айырмашылығын түсіну және тәжірибе жасау.',
+    tools: 'MIT App Inventor немесе кез келген бағдарламалау ортасы',
+    steps: [
+      '<strong>Теориялық бөлім:</strong> Цикл — бағдарламаның бірнеше рет орындалатын бөлігі. while/do-while — шарт орындалғанша қайталанады. for — белгілі бір рет орындалады.',
+      '<strong>Тапсырма 1:</strong> while және for циклдерін пайдаланып, 1-ден 10-ға дейінгі сандардың қосындысын есептеңіз (нәтиже: 55).',
+      '<strong>Тапсырма 2:</strong> do-while циклін пайдаланып, пайдаланушы теріс сан енгізгенге дейін сандарды алып, олардың қосындысын шығарыңыз.',
+      '<strong>Қорытындылау:</strong> Нәтижелерді талдаңыз. Қай цикл қандай жағдайда тиімді екенін анықтаңыз: for — санауы белгілі болғанда, while — белгісіз болғанда.',
+    ]
+  },
+  8: {
+    badge: 'Практикалық жұмыс №8',
+    title: 'Смарт үй — жарықтандыру жүйесін басқару',
+    goal: 'Смарт жарықтандыру жүйелерінің жұмысын зерттеп, автоматты басқару дағдыларын меңгеру.',
+    tools: 'Xiaomi Mi Smart Bulb / Philips Hue · Google Home / Mi Home қосымшасы',
+    steps: [
+      '<strong>Смарт шамды қосу:</strong> Смарт шамды электр қуатына қосыңыз.',
+      '<strong>Қосымша орнату:</strong> Смартфонға тиісті қосымшаны (Google Home, Philips Hue немесе Xiaomi Mi Home) орнатыңыз.',
+      '<strong>Шамды қосымшаға байланыстыру:</strong> Қосымша нұсқаулары бойынша смарт шамды аккаунтқа қосыңыз.',
+      '<strong>Басқару:</strong> Жарықтың түстерін, жарқылдығын өзгертіңіз. Автоматты қосылу/өшірілу кестесін орнатыңыз (мысалы, күн батқанда қосылып, таңертең өшетін).',
+      '<strong>Қорытынды:</strong> Смарт шамдардың уақытты және энергияны үнемдеуге қалай көмектесетінін талқылаңыз.'
+    ]
+  },
+  9: {
+    badge: 'Практикалық жұмыс №9',
+    title: 'Чат-бот құру',
+    goal: 'Dialogflow немесе BotPress платформасында мақсатты анықтап, чат-бот жасап, іске қосу.',
+    tools: 'Dialogflow / Rasa / Microsoft Bot Framework / BotPress',
+    steps: [
+      '<strong>Платформаны таңдау:</strong> Dialogflow, Rasa, Microsoft Bot Framework, ChatGPT API немесе BotPress ішінен бірін таңдаңыз.',
+      '<strong>Мақсатты анықтау:</strong> Боттың функционалын жоспарлаңыз: клиенттерге қызмет, сұрақ-жауап жүйесі немесе оқыту боты.',
+      '<strong>Сұрақ-жауап базасын жасау:</strong> Нақты мақсатқа сәйкес жиі қойылатын сұрақтар мен жауаптарды жинақтаңыз.',
+      '<strong>Ботты іске қосу:</strong> Платформада сұрақ-жауап базасын, шарттарды енгізіп, ботты іске қосыңыз.',
+      '<strong>Тексеру және жақсарту:</strong> Боттың жұмысын тексеріп, дұрыс жауап бермеген сұрақтарды анықтап, деректер базасын жетілдіріңіз.'
+    ]
+  },
+  10: {
+    badge: 'Практикалық жұмыс №10',
+    title: 'Canva постері — Қазақстандағы цифрландыру бағыттары',
+    goal: 'Қазақстандағы цифрландырудың 5 бағытын зерттеп, Canva сервисінде визуалды постер жасау.',
+    tools: 'canva.com · Веб-браузер',
+    steps: [
+      '<strong>Зерттеу:</strong> Қазақстандағы цифрландырудың 5 бағытын анықтаңыз: Электронды үкімет, Ақпараттық қауіпсіздік, Цифрлық білім беру, Инновациялық инфрақұрылым, Жаңа технологиялар.',
+      '<strong>Міндеттерді жинақтау:</strong> Әр бағыттың мақсатын, міндеттерін қысқаша сипаттаңыз.',
+      '<strong>Canva-да постер жасау:</strong> canva.com платформасына кіріп, шаблонды таңдаңыз. Иконалар, суреттер, диаграммалар қолданып, әр бағытты орналастырыңыз.',
+      '<strong>Дизайн:</strong> Міндеттер мен мақсаттарды оңай оқылатын етіп қосыңыз. Түстер мен қаріптерді дизайнмен үйлестіріңіз.',
+      '<strong>Таныстыру:</strong> Постерді сынып алдында таныстырып, дизайн ерекшеліктері мен ақпараттың дәлдігін талқылаңыз.'
+    ]
+  },
+  11: {
+    badge: 'Практикалық жұмыс №11',
+    title: 'Сертификаттарды алу тәртібі',
+    goal: 'Студенттерге SSL, ЭЦҚ сертификаттарының түрлерін түсіндіру және алу процесін қадамдармен меңгерту.',
+    tools: 'egov.kz · Компьютер · Жеке куәлік',
+    steps: [
+      '<strong>Сертификат түрлерін түсіну:</strong> Идентификация сертификаттары, SSL сертификаттары (веб-сайт қауіпсіздігі), ЭЦҚ сертификаттары (электронды қолтаңба) туралы үйреніңіз.',
+      '<strong>Қажетті құжаттарды зерттеу:</strong> ЖСН, жеке куәлік немесе паспорт, электрондық пошта мәліметтері қажет болады.',
+      '<strong>EGov порталы:</strong> egov.kz сайтына кіріп, «ЭЦҚ алу» қызметін табыңыз. Жеке деректеріңізді толтырыңыз.',
+      '<strong>Сәйкестендіру:</strong> Банк арқылы немесе Ұлттық куәландыру орталығы арқылы сәйкестендіруді орындаңыз.',
+      '<strong>Кілтті алу:</strong> Өтінішті жіберіп, ЭЦҚ кілтін USB токен немесе компьютерлік файлға сақтаңыз. Кілтке құпия сөз орнатыңыз.'
+    ]
+  }
+};
+
+// ─── DATA: TESTS ───────────────────────────────────────────────
+const TESTS = {
+  1: {
+    title: '01 Дәріс: Бұлттық технологиялар',
+    questions: [
+      { q: 'Бұлттық технологиялар пайдаланушыға қосымшаларды өз құрылғысына орнатпай-ақ деректерге қол жеткізуге мүмкіндік береді.', a: true },
+      { q: '«Бұлттық есептеулер» термині алғаш рет 2010 жылы Джон Маккартидің тұжырымынан кейін пайда болды.', a: false },
+      { q: 'IaaS моделінде пайдаланушы серверді, сақтау қоймасын және желі ресурстарын жалға алады.', a: true },
+      { q: 'SaaS моделінде қолданушы программалық жасақтаманы өз компьютеріне міндетті түрде орнатуы керек.', a: false },
+      { q: 'Amazon компаниясы 2006 жылы «Elastic Compute Cloud» (EC2) сервисін іске қосты.', a: true },
+      { q: 'Бұлттық технологиялардың кемшілігі — интернет болмаса жұмыс шектеледі.', a: true },
+      { q: 'CaaS — бұлттық деректер қоймасын ұсынатын қызмет түрі.', a: false }
+    ]
+  },
+  2: {
+    title: '02 Дәріс: Бұлттық технологияларды қолдану салалары',
+    questions: [
+      { q: 'Бұлттық технологиялар мақсатына қарай 4 түрге бөлінеді: жеке, қоғамдық, ортақ және аралас.', a: true },
+      { q: 'Жеке бұлт (Private cloud) — барлық интернет пайдаланушыларға ашық инфрақұрылым.', a: false },
+      { q: 'Электрондық күнделік (Kundelik) 2016 жылдан бастап Қазақстанда іске қосылған.', a: true },
+      { q: 'Аралас бұлт (Hybrid cloud) тек бір ғана бұлт түрін пайдаланады.', a: false },
+      { q: 'Damumed — медицина саласындағы бұлттық қосымша.', a: true },
+      { q: 'Бұлттық сервистерге қойылатын талаптардың бірі — жылдамдық.', a: true }
+    ]
+  },
+  3: {
+    title: '03 Дәріс: Бұлттық деректер қоймасы',
+    questions: [
+      { q: 'Mega бұлттық қоймасы 50 ГБ тегін сақтау кеңістігін ұсынады.', a: true },
+      { q: 'Google Диск 25 ГБ тегін сақтау кеңістігін береді.', a: false },
+      { q: 'Dropbox тізімдегі ең аз тегін кеңістік — 2 ГБ — ұсынады.', a: true },
+      { q: 'Google Drive функциялары тек файл жүктеуді ғана қамтиды.', a: false },
+      { q: 'Бұлттық деректер қоймасы ақпаратты вирустардан және рұқсатсыз қол сұғудан қорғайды.', a: true },
+      { q: 'Google Calendar — онлайн күнтізбе қызметі.', a: true }
+    ]
+  },
+  4: {
+    title: '04 Дәріс: Бұлттық технологиялар ортасында жұмыс',
+    questions: [
+      { q: 'Google Docs-та жасалған файлдарды Microsoft Word форматында сақтауға болады.', a: true },
+      { q: 'Бұлттық технологиялар ортасында жұмыс мобильділікті шектейді.', a: false },
+      { q: 'Google Sheets-те формулаларды автоматты толтыру функциясы бар.', a: true },
+      { q: 'Google Slides-те бірнеше қолданушы бірмезгілде презентацияны өңдей алады.', a: true },
+      { q: 'Google Forms — тек файл сақтауға арналған қызмет.', a: false },
+      { q: 'Google Құжаттарды құру тек Google Диск арқылы ғана мүмкін.', a: false }
+    ]
+  },
+  5: {
+    title: '05 Дәріс: Мобильді қосымшаларды құру. Интерфейс',
+    questions: [
+      { q: 'MIT App Inventor — Java бағдарламалауды білуді талап ететін орта.', a: false },
+      { q: 'MIT App Inventor-де жұмыс істеу үшін Google аккаунты болу қажет.', a: true },
+      { q: 'MIT App Inventor интерфейсі дизайнер және блоктар редакторы деген екі бөліктен тұрады.', a: true },
+      { q: 'Мобильді қосымшаны жасаудың бірінші кезеңі — программалау.', a: false },
+      { q: 'Палитра — MIT App Inventor-дегі қосымша компоненттерінің жиынтығы.', a: true },
+      { q: 'Мобильді қосымша тек Android платформасы үшін ғана жасалады.', a: false }
+    ]
+  },
+  6: {
+    title: '06 Дәріс: Мобильді қосымшаны жүктеу және орнату',
+    questions: [
+      { q: '.apk файлы — Android құрылғысында жұмыс істейтін орындалатын программа.', a: true },
+      { q: '.aia форматындағы файл — қосымшаның орындалатын нұсқасы.', a: false },
+      { q: 'MIT AI2 Companion қосымшасы Google Play дүкенінен жүктеледі.', a: true },
+      { q: 'aiStarter тек macOS операциялық жүйесінде ғана жұмыс істейді.', a: false },
+      { q: 'QR-кодты сканерлеу арқылы тестіленетін қосымшаны мобильді құрылғыда іске қосуға болады.', a: true },
+      { q: 'Мобильді құрылғы болмаса, эмулятор арқылы қосымшаны тестілеуге болады.', a: true }
+    ]
+  },
+  7: {
+    title: '07 Дәріс: Блоктар мен циклдер',
+    questions: [
+      { q: 'Цикл — алгоритмнің бірнеше рет орындалатын бөлігі.', a: true },
+      { q: 'Циклдік алгоритм бір рет қана орындалатын әрекеттерді сипаттайды.', a: false },
+      { q: 'Санауышы бар цикл арқылы санның факториалын есептеуге болады.', a: true },
+      { q: 'MIT App Inventor-де Батырма1 компонентінің мәтіні «Шығар» деп орнатылған.', a: true },
+      { q: 'Шартты цикл берілген шарт орындалып болғанша атқарылады.', a: true },
+      { q: 'MIT App Inventor-де цикл блоктарын пайдалану мүмкін емес.', a: false }
+    ]
+  },
+  8: {
+    title: '08 Дәріс: Smart технологиялар',
+    questions: [
+      { q: 'SMART ағылшын тілінен аударғанда «ақылды» деген мағынаны білдіреді.', a: true },
+      { q: 'Smart технологиясын қазіргі уақытта тек АҚШ өндіреді.', a: false },
+      { q: 'Интерактивті тақталар білім алушылардың оқу материалдарын тез қабылдауына көмектеседі.', a: true },
+      { q: 'Smart технологиялар оқытуды тек аудиторияда ғана мүмкін етеді.', a: false },
+      { q: 'Смарт мектептер Қазақстан елордасында қалыптасып келеді.', a: true },
+      { q: 'Smart тұжырымдамасы педагогикалық үдерісте электронды оқыту мағынасында жұмсалады.', a: true }
+    ]
+  },
+  9: {
+    title: '09 Дәріс: Интеллект түрлері',
+    questions: [
+      { q: 'Контекстік интеллект — адамның қоршаған ортаны түсіну және соған сәйкес әрекет ету қабілеті.', a: true },
+      { q: 'Эмоциялық интеллект жоғары адамдар стрессті тиімді басқаруға қабілетті.', a: true },
+      { q: 'Шабыттандырушы ақыл тек өнер саласында ғана қолданылады.', a: false },
+      { q: 'Физикалық интеллект — адамның дене қозғалыстарын тиімді басқару қабілеті.', a: true },
+      { q: 'Эмоциялық интеллекттің «өзін-өзі тану» — өз эмоцияларын тану және бағалау компоненті.', a: true },
+      { q: 'Контекстік интеллект адамның кез келген ортада бірдей әрекет етуін талап етеді.', a: false }
+    ]
+  },
+  10: {
+    title: '10 Дәріс: Жасанды интеллект',
+    questions: [
+      { q: '«Жасанды интеллект» термині 1956 жылы Дартмут конференциясында алғаш рет енгізілді.', a: true },
+      { q: 'Жалпы жасанды интеллект (AGI) қазіргі уақытта толық жүзеге асырылған.', a: false },
+      { q: 'Narrow AI — белгілі бір тапсырмаларды орындауға арналған жасанды интеллект.', a: true },
+      { q: 'ЖИ алгоритмдері үлкен деректерді өңдеу арқылы шешім қабылдауда адамның қателіктерін азайтады.', a: true },
+      { q: 'Жасанды интеллект жаңа жұмыс орындарын жасамайды, тек бар орындарды жояды.', a: false },
+      { q: 'Робототехника — физикалық роботтарды жасау, басқару және бағдарламалау саласы.', a: true }
+    ]
+  },
+  11: {
+    title: '11 Дәріс: Қазақстандағы цифрландыру',
+    questions: [
+      { q: '«Цифрлық Қазақстан» мемлекеттік бағдарламасы 2017 жылы бекітілді.', a: true },
+      { q: '«Цифрлық Қазақстан» бағдарламасының 3 негізгі бағыты бар.', a: false },
+      { q: 'Big Data — үлкен көлемді ақпаратты сақтау, ұйымдастыру және зерттеу әдістері.', a: true },
+      { q: 'Цифрландыру бағыттарының бірі — Адами капиталды дамыту.', a: true },
+      { q: 'Цифрлық Жібек жолы бағдарламасы тек Алматы қаласында іске асырылады.', a: false },
+      { q: 'Цифрландырудың мақсаты — экономиканың даму қарқынын жеделдету және халықтың өмір сүру сапасын жақсарту.', a: true }
+    ]
+  }
+};
+
+// ─── MODAL LOGIC ───────────────────────────────────────────────
+const overlay = document.getElementById('modalOverlay');
+const modalBadge = document.getElementById('modalBadge');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+
+function openModal(type, num) {
+  const data = type === 'zerth' ? ZERTH[num] : PRAKT[num];
+  if (!data) return;
+
+  modalBadge.textContent = data.badge;
+  modalBadge.style.color = type === 'zerth' ? 'var(--accent2)' : '#ffa500';
+  modalTitle.textContent = data.title;
+
+  let html = '';
+  html += `<div class="goal-box"><strong>Мақсаты:</strong> ${data.goal}</div>`;
+  html += `<div class="tools-box"><strong>Құралдар:</strong> ${data.tools}</div>`;
+  html += '<h2>Орындау реті</h2><ol>';
+  data.steps.forEach(s => { html += `<li>${s}</li>`; });
+  html += '</ol>';
+  modalBody.innerHTML = html;
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openTest(num) {
+  const test = TESTS[num];
+  if (!test) return;
+
+  modalBadge.textContent = '🎯 Тест';
+  modalBadge.style.color = '#f472b6';
+  modalTitle.textContent = test.title;
+
+  const answers = new Array(test.questions.length).fill(null);
+  renderTest(test, answers);
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderTest(test, answers) {
+  const answered = answers.filter(a => a !== null).length;
+  const correct = answers.reduce((acc, a, i) => {
+    if (a !== null && a === test.questions[i].a) return acc + 1;
+    return acc;
+  }, 0);
+  const total = test.questions.length;
+
+  let html = '';
+  if (answered === total) {
+    const pct = Math.round((correct / total) * 100);
+    let emoji = pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '📚';
+    html += `<div class="test-result-bar">
+      <div>
+        <div class="test-result-score">${correct}/${total}</div>
+        <div class="test-result-label">${emoji} Нәтиже: ${pct}% · ${pct >= 80 ? 'Өте жақсы!' : pct >= 50 ? 'Жақсы!' : 'Қайталап оқыңыз'}</div>
+      </div>
+      <button class="test-reset-btn" onclick="resetTest(${Object.keys(TESTS).find(k=>TESTS[k]===test)})">🔄 Қайтадан</button>
+    </div>`;
+  }
+
+  test.questions.forEach((q, i) => {
+    const ans = answers[i];
+    const locked = ans !== null;
+    const yesCorrect = q.a === true;
+    const noCorrect = q.a === false;
+
+    let yesClass = '';
+    let noClass = '';
+    if (locked) {
+      if (ans === true) { yesClass = yesCorrect ? 'correct' : 'wrong'; noClass = noCorrect ? 'missed' : ''; }
+      else { noClass = noCorrect ? 'correct' : 'wrong'; yesClass = yesCorrect ? 'missed' : ''; }
+    }
+
+    let feedback = '';
+    if (locked) {
+      const ok = ans === q.a;
+      feedback = ok
+        ? `<div class="test-feedback ok">✓ Дұрыс!</div>`
+        : `<div class="test-feedback fail">✗ Қате! Дұрыс жауап: ${q.a ? 'Иә' : 'Жоқ'}</div>`;
+    }
+
+    html += `<div class="test-question">
+      <div class="test-q-num">Сұрақ ${i + 1} / ${total}</div>
+      <div class="test-q-text">${q.q}</div>
+      <div class="test-btn-row">
+        <button class="test-yn-btn ${yesClass}" ${locked ? 'disabled' : ''} onclick="answerTest(this,${i},true)">✓ Иә</button>
+        <button class="test-yn-btn ${noClass}" ${locked ? 'disabled' : ''} onclick="answerTest(this,${i},false)">✗ Жоқ</button>
+      </div>
+      ${feedback}
+    </div>`;
+  });
+
+  modalBody.innerHTML = html;
+  modalBody.scrollTop = 0;
+}
+
+// Store current test state globally for answer updates
+let _curTest = null;
+let _curAnswers = null;
+
+function openTest(num) {
+  const test = TESTS[num];
+  if (!test) return;
+  _curTest = test;
+  _curAnswers = new Array(test.questions.length).fill(null);
+
+  modalBadge.textContent = '🎯 Тест · ' + test.title.split(':')[0];
+  modalBadge.style.color = '#f472b6';
+  modalTitle.textContent = test.title;
+
+  renderTest(_curTest, _curAnswers);
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function answerTest(btn, idx, val) {
+  if (!_curTest || _curAnswers[idx] !== null) return;
+  _curAnswers[idx] = val;
+  renderTest(_curTest, _curAnswers);
+}
+
+function resetTest(num) {
+  openTest(parseInt(num));
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  _curTest = null;
+  _curAnswers = null;
+}
+
+function handleOverlayClick(e) {
+  if (e.target === overlay) closeModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// Intersection observer for new sections
+const io2 = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.05 });
+document.querySelectorAll('.tabs-section').forEach(s => io2.observe(s));
+</script>
+
+</body>
+</html>
